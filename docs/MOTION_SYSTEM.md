@@ -29,9 +29,9 @@ Tokens live in `src/styles/tokens.css`. Use tokens; do not hard-code durations o
 - Animation dependencies: none.
 
 ## Shader budget (`src/scripts/shader.ts`)
-One shader on the site. Single full-screen triangle, no textures, `mediump`, 9-tap Voronoi.
+One shader on the site: liquid-metal height field adapted from Scrolltide Cobalt Chrome. WebGL 2, single full-screen triangle, no textures, 4D value noise (7 octaves per height sample, 3 samples per pixel), DPR capped at 1, ~30 fps, 28 s seamless loop.
 - Loaded on demand when the section is within 600 px of the viewport.
-- Device pixel ratio capped at 1.5; frames throttled to ~30 fps; `powerPreference: 'low-power'`.
+- Device pixel ratio capped at 1; frames throttled to ~30 fps; `powerPreference: 'low-power'`.
 - Paused when off-screen (IntersectionObserver) and when the tab is hidden.
 - `webglcontextlost` → stop and reveal CSS fallback; `webglcontextrestored` → rebuild.
 - `dispose()` releases observers, listeners, buffer and program.

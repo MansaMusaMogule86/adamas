@@ -24,19 +24,20 @@
 - **Previews are noindex** until `SITE_URL` is set; no domain was invented.
 - Business descriptions state focus only; none is labelled live or planned because status was not supplied.
 
-### Verification (lab, this container, headless Chromium 1243, local preview server)
+### Verification — re-run after the Scrolltide adaptations (lab, this container, headless Chromium 1243, local preview server)
 - `astro check`: 0 errors, 0 warnings, 0 hints. `astro build`: 21 pages.
 - `tests/browser.mjs`: 21/21 — widths 320/375/390/430/768/1024/1440/1920 (no overflow, hero CTAs in first viewport, no clipped text, no console errors), keyboard (skip link, mega menu, Escape), drawer focus trap, header scroll state, ecosystem scroll activation, shader live, reduced motion, WebGL disabled, JavaScript disabled.
 - `tests/a11y.mjs` (axe-core, WCAG 2.0–2.2 A/AA + best practice): 0 violations on 6 states. One rule per page needs manual review (contrast of gradient-filled headings — checked by eye; axe cannot compute it).
 - Lighthouse 12 (simulated throttling, localhost — lab proxies, **not** field data):
-  - Mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 63; LCP 1.7 s, CLS 0, TBT 0 ms, FCP 1.0 s, 136 KB transferred.
+  - Mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 63; LCP 1.7 s, CLS 0, TBT 0 ms, FCP 1.0 s, 137 KB transferred.
   - Desktop: Performance 100, Accessibility 100, Best Practices 100, SEO 63; LCP 0.4 s, CLS 0, TBT 0 ms.
   - SEO 63 has a single cause: the preview is intentionally `noindex`. Not re-measured with `SITE_URL` set.
 - INP cannot be measured in the lab; TBT 0 ms is the available proxy.
+- Shader is now WebGL 2 and heavier per pixel than the original; DPR is capped at 1 to compensate. Frame rate on real phones is unmeasured.
 - Not tested: real devices, Safari/Firefox, screen readers, shader GPU/memory profiling on low-end mobile.
 
 ### Blockers
-1. **Scrolltide MCP is not connected** to this session — `my_plan`, `list_categories`, `search_library`, `get_prompt` could not be called. No Scrolltide items were discovered, shortlisted or retrieved; allowance unknown.
+1. Scrolltide: resolved. Discovery run 2026-12-10; three items retrieved and adapted (shader `mercury-cobalt`, `focus-reveal`, `wordmark-bleed`); 4 of 40 daily items used. Scrolltide commercial-use terms still to be confirmed by the owner (no licence text in the prompts).
 2. **Approved assets missing** — see `docs/ASSET_MANIFEST.md`.
 3. `divafans.io` is not reachable from this environment — DivaFans features/screenshots could not be verified, so none are shown.
 4. Production domain, publication state of each business, and legal copy are unknown.

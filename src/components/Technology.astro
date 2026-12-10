@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { techThemes } from '../data/site';
 ---
 <section class="section tech" id="technology" aria-labelledby="tech-title">
-  <!-- Signature shader (the only one on the site). The CSS facet field underneath is the static fallback. -->
+  <!-- Signature shader (the only one on the site). The CSS field underneath is the static fallback. -->
   <div class="field" aria-hidden="true">
     <canvas data-shader></canvas>
   </div>
@@ -18,7 +18,7 @@ import { techThemes } from '../data/site';
       {techThemes.map((t, i) => (
         <li data-reveal style={`--i:${i + 1}`}>
           <h3 class="t-title">{t.title}</h3>
-          <p class="muted">{t.body}</p>
+          <p class="t-body">{t.body}</p>
         </li>
       ))}
     </ul>
@@ -41,6 +41,7 @@ import { techThemes } from '../data/site';
   .themes { display: grid; }
   .themes li { display: grid; gap: 0.5rem; padding-block: 1.5rem; border-top: 1px solid var(--line-strong); }
   .themes li:last-child { border-bottom: 1px solid var(--line-strong); }
+  .t-body { color: var(--platinum); }
   .t-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); }
   @media (max-width: 899px) { .grid { grid-template-columns: 1fr; } }
 </style>
@@ -53,7 +54,7 @@ import { techThemes } from '../data/site';
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        import('../scripts/shader').then((m) => m.mountFacetShader(canvas)).catch(() => {});
+        import('../scripts/shader').then((m) => m.mountSignatureShader(canvas)).catch(() => {});
       },
       { rootMargin: '600px 0px' },
     );

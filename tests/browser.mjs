@@ -28,7 +28,7 @@ for (const w of WIDTHS) {
     const de = document.documentElement;
     const offenders = [...document.querySelectorAll('body *')].filter((el) => {
       const r = el.getBoundingClientRect();
-      return r.width > 0 && (r.right > de.clientWidth + 1 || r.left < -1) && !el.closest('[data-gallery], .art, .field, .frame, .closing, dialog, .visually-hidden');
+      return r.width > 0 && (r.right > de.clientWidth + 1 || r.left < -1) && !el.closest('[data-gallery], .art, .field, .frame, .closing, .bleed, dialog, .visually-hidden');
     }).slice(0, 5).map((el) => el.tagName + '.' + el.className);
     const ctas = [...document.querySelectorAll('.hero .btn')].map((b) => { const r = b.getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth && r.left >= 0 && r.width > 0; });
     const clipped = [...document.querySelectorAll('h1,h2,h3,.btn')].filter((el) => !el.classList.contains('visually-hidden')).filter((el) => el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'visible').map((el) => el.textContent.trim().slice(0, 30));
@@ -113,7 +113,7 @@ for (const w of WIDTHS) {
   const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(BASE, { waitUntil: 'networkidle' });
   await page.locator('#technology').scrollIntoViewIfNeeded(); await page.waitForTimeout(1500);
-  const s = await page.evaluate(() => ({ gl: !!document.createElement('canvas').getContext('webgl'), live: document.querySelector('[data-shader]').classList.contains('is-live'), heading: !!document.querySelector('#tech-title')?.offsetHeight }));
+  const s = await page.evaluate(() => ({ gl: !!document.createElement('canvas').getContext('webgl2'), live: document.querySelector('[data-shader]').classList.contains('is-live'), heading: !!document.querySelector('#tech-title')?.offsetHeight }));
   check('WebGL disabled: fallback shown, content intact, no errors', !s.gl && !s.live && s.heading && errors.length === 0, JSON.stringify({ ...s, errors }));
   await page.screenshot({ path: `${OUT}/technology-no-webgl-1440.png` });
   await b2.close();
