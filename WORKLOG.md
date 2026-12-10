@@ -11,6 +11,7 @@
 - Homepage, all sections in spec order: navigation (transparent → solid, mega menu, mobile drawer), hero, capabilities, who we are, ecosystem (sticky scroll storytelling), talent (scroll-snap gallery), media (cinematic frame), technology (signature shader + fallback), DivaFans, commercial pathways, insights (hidden — no content), closing, footer.
 - Route architecture with publication states; coming-soon placeholders; custom 404; robots; sitemap; Organization JSON-LD.
 - Test scripts and documentation set.
+- Private live preview bundle assembled from the build (relative paths, WebP only, other-route links disabled); screenshots captured at 2x. Both live in the untracked `preview/` folder.
 
 ### Decisions
 - **Astro, no React.** Every interaction is achievable with native elements (`<details>`, `<dialog>`, scroll-snap, IntersectionObserver); nothing needs hydration.
