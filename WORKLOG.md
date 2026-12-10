@@ -14,7 +14,7 @@
 - Private live preview bundle assembled from the build (relative paths, WebP only, other-route links disabled); screenshots captured at 2x. Both live in the untracked `preview/` folder.
 
 ### Decisions
-- **Production domain: `adamastalentmedia.com`** (owner, 2026-12-10), hosted on Hostinger. Build with `SITE_URL=https://adamastalentmedia.com npm run build` and upload the contents of `dist/` to `public_html`. `public/.htaccess` points Apache 404s at `/404.html`. Deployment is a manual upload by the owner.
+- **Production domain: `adamastalentmedia.com`** (owner, 2026-12-10), hosted on Hostinger. Hostinger builds from this repository with `npm run build:production` (output `dist/`) and redeploys on every push to the deployed branch. `public/.htaccess` points Apache 404s at `/404.html`.
 - **DivaFans removed from the site** (owner request 2026-12-10): homepage section, business entry, mega-menu and footer links, `/businesses/divafans` placeholder. The spec's DivaFans section is intentionally not built. Ecosystem now lists five businesses.
 - **Astro, no React.** Every interaction is achievable with native elements (`<details>`, `<dialog>`, scroll-snap, IntersectionObserver); nothing needs hydration.
 - **No animation library.** CSS + ~3 KB of script. Scroll-linked parallax uses CSS `animation-timeline` where supported, static otherwise.

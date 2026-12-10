@@ -10,7 +10,8 @@
     "check": "astro check",
     "assets": "node scripts/derive-hero.mjs",
     "test:browser": "node tests/browser.mjs",
-    "test:a11y": "node tests/a11y.mjs"
+    "test:a11y": "node tests/a11y.mjs",
+    "build:production": "SITE_URL=https://adamastalentmedia.com astro build"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
