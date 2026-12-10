@@ -1,16 +1,28 @@
 ---
-// Honest placeholders for routes that exist in the architecture but are not yet designed.
-// They are noindex and excluded from the sitemap. 'private' routes are not generated at all.
+// Every built page outside the homepage and /businesses comes from data/pages.ts.
+// A route marked 'coming-soon' with no page data still gets an honest placeholder. 'private' routes are not generated.
 import Base from '../layouts/Base.astro';
 import Notice from '../components/Notice.astro';
+import ContentPage from '../components/ContentPage.astro';
+import Closing from '../components/Closing.astro';
 import { routes, brand } from '../data/site';
+import { pages } from '../data/pages';
 export function getStaticPaths() {
   return routes
-    .filter((r) => r.state === 'coming-soon')
+    .filter((r) => r.state !== 'private' && r.path !== '/' && !r.path.startsWith('/businesses'))
     .map((r) => ({ params: { slug: r.path.slice(1) }, props: { route: r } }));
 }
 const { route } = Astro.props;
+const page = pages[route.path];
+const navPath = ['/apply', '/creators'].includes(route.path) ? '/creators' : ['/brand-brief', '/brands'].includes(route.path) ? '/brands' : route.path;
 ---
-<Base title={`${route.title} — ${brand.name}`} noindex current={route.path}>
-  <Notice eyebrow="In preparation" title={route.title} body="This page is not published yet. It is part of the ADAMAS site and will open once it has been completed and approved." />
-</Base>
+{page ? (
+  <Base title={`${route.title} — ${brand.name}`} description={page.description} noindex={page.noindex} current={navPath}>
+    <ContentPage page={page} />
+    {!page.compact && <Closing />}
+  </Base>
+) : (
+  <Base title={`${route.title} — ${brand.name}`} noindex current={route.path}>
+    <Notice eyebrow="In preparation" title={route.title} body="This page is not published yet. It is part of the ADAMAS site and will open once it has been completed and approved." />
+  </Base>
+)}

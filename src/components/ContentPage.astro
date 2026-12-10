@@ -1,0 +1,279 @@
+---
+// Data-driven template for every page in data/pages.ts.
+import Icon from './Icon.astro';
+import { brand } from '../data/site';
+import type { ContentPage } from '../data/pages';
+interface Props { page: ContentPage }
+const { page } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+const email = brand.contactEmail;
+---
+<section class:list={['hero', { compact: page.compact }]} aria-labelledby="page-title">
+  <div class="container copy">
+    {page.crumb && (
+      <nav class="crumbs" aria-label="Breadcrumb" data-reveal>
+        <a href={page.crumb.href}>{page.crumb.label}</a><span aria-hidden="true">/</span><span aria-current="page">{page.eyebrow}</span>
+      </nav>
+    )}
+    <p class="eyebrow" data-reveal style="--i:1">{page.eyebrow}</p>
+    <h1 id="page-title" class="display title" data-reveal style="--i:2">
+      <span class="metal">{page.headline[0]}</span> <span class="blue">{page.headline[1]}</span>
+    </h1>
+    <p class="lead" data-reveal style="--i:3">{page.lead}</p>
+    {page.actions && (
+      <div class="actions" data-reveal style="--i:4">
+        {page.actions.map((a, i) => <a class:list={['btn', i === 0 ? 'btn--primary' : 'btn--ghost']} href={a.href}>{a.label} <Icon name="arrow" /></a>)}
+      </div>
+    )}
+  </div>
+</section>
+
+{page.sections.map((s, n) => (
+  <section class:list={['section', `k-${s.kind}`]} id={`section-${n}`} aria-labelledby={`st-${n}`}>
+    <div class="container">
+      {s.kind === 'statement' && (
+        <div class="split">
+          <header class="head">
+            <p class="eyebrow" data-reveal>{s.eyebrow}</p>
+            <h2 id={`st-${n}`} class="display h2" data-reveal style="--i:1">{s.title[0]} <span class="blue">{s.title[1]}</span></h2>
+          </header>
+          <div class="statement">
+            {s.paragraphs.map((p, i) => <p class={i === 0 ? 'lead' : 'muted'} data-reveal style={`--i:${i + 1}`}>{p}</p>)}
+            {s.link && <a class="link-arrow" href={s.link.href} data-reveal style="--i:3">{s.link.label} <Icon name="arrow" /></a>}
+          </div>
+        </div>
+      )}
+
+      {s.kind === 'rows' && (
+        <>
+          <header class="head">
+            <p class="eyebrow" data-reveal>{s.eyebrow}</p>
+            <h2 id={`st-${n}`} class="display h2" data-reveal style="--i:1">{s.title}</h2>
+          </header>
+          <ol class="rows">
+            {s.items.map((w, i) => (
+              <li class="row" data-reveal style={`--i:${Math.min(i, 4)}`}>
+                <span class="num" aria-hidden="true">{pad(i + 1)}</span>
+                <h3 class="display row-title">{w.title}</h3>
+                <p class="muted row-body">{w.body}</p>
+              </li>
+            ))}
+          </ol>
+          {s.note && <p class="note muted" data-reveal>{s.note}</p>}
+        </>
+      )}
+
+      {s.kind === 'principles' && (
+        <div class="split">
+          <header class="head sticky-head">
+            <p class="eyebrow" data-reveal>{s.eyebrow}</p>
+            <h2 id={`st-${n}`} class="display h2" data-reveal style="--i:1">{s.title[0]} <span class="blue">{s.title[1]}</span></h2>
+          </header>
+          <ul class="principles">
+            {s.items.map((a, i) => (
+              <li class="principle" data-reveal style={`--i:${i}`}>
+                <h3 class="display principle-title">{a.title}</h3>
+                <p class="muted">{a.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {s.kind === 'cards' && (
+        <>
+          <h2 id={`st-${n}`} class="visually-hidden">{s.title}</h2>
+          <ul class="cards">
+            {s.cards.map((a, i) => (
+              <li data-reveal style={`--i:${i}`}>
+                <a class="card" href={a.href}>
+                  <span class="card-label">{a.label}</span>
+                  <span class="display card-body">{a.body}</span>
+                  <span class="card-cta">{a.cta} <Icon name="arrow" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {s.kind === 'empty' && (
+        <div class="empty" data-reveal>
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false"><path d="M35 20h50l25 25-50 60L10 45l25-25ZM10 45h100M50 20 35 45l25 60M70 20l15 25-25 60M50 20l10 25 10-25" /></svg>
+          <h2 id={`st-${n}`} class="display empty-title">{s.title}</h2>
+          <p class="muted">{s.body}</p>
+        </div>
+      )}
+
+      {s.kind === 'links' && (
+        <>
+          <h2 id={`st-${n}`} class="visually-hidden">Policies</h2>
+          <ul class="links">
+            {s.links.map((l, i) => (
+              <li data-reveal style={`--i:${i}`}>
+                <a class="linkrow" href={l.href}>
+                  <span class="display linkrow-title">{l.label}</span>
+                  <span class="muted">{l.body}</span>
+                  <Icon name="arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {s.kind === 'prose' && (
+        <article class="prose">
+          <h2 id={`st-${n}`} class="visually-hidden">Policy text</h2>
+          <p class="updated muted">Last updated {s.updated}</p>
+          {s.blocks.map((b) => (
+            <section>
+              <h3 class="display prose-h">{b.heading}</h3>
+              {b.paragraphs.map((p) => <p>{p}</p>)}
+            </section>
+          ))}
+        </article>
+      )}
+
+      {s.kind === 'form' && (
+        <div class="form-wrap">
+          <h2 id={`st-${n}`} class="display form-title">{s.title}</h2>
+          {!email && <p class="closed" role="note"><span class="closed-dot" aria-hidden="true"></span>{s.closed}</p>}
+          <form class="form" action={email ? `mailto:${email}` : undefined} method="post" enctype="text/plain" data-mail-form={email || undefined} data-subject={`${s.subject} — ${brand.short}`}>
+            <fieldset disabled={!email}>
+              <legend class="visually-hidden">{s.title}</legend>
+              {s.fields.map((f) => {
+                const id = `${s.id}-${f.name.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+                const hint = 'hint' in f && f.hint ? `${id}-hint` : undefined;
+                return (
+                  <div class:list={['field', { wide: f.type === 'textarea' }]}>
+                    <label for={id}>{f.label}{!f.required && <span class="opt"> (optional)</span>}</label>
+                    {f.type === 'textarea' && <textarea id={id} name={f.name} rows="6" required={f.required} aria-describedby={hint}></textarea>}
+                    {f.type === 'select' && (
+                      <select id={id} name={f.name} required={f.required}>
+                        <option value="">Choose one</option>
+                        {f.options.map((o) => <option>{o}</option>)}
+                      </select>
+                    )}
+                    {f.type !== 'textarea' && f.type !== 'select' && <input id={id} name={f.name} type={f.type} required={f.required} autocomplete={f.autocomplete} aria-describedby={hint} />}
+                    {hint && <p class="hint" id={hint}>{'hint' in f && f.hint}</p>}
+                  </div>
+                );
+              })}
+              <div class="field wide submit">
+                <button class="btn btn--primary" type="submit">{s.submit} <Icon name="arrow" /></button>
+                {email && <p class="hint">This opens your email app with your message filled in, ready to send.</p>}
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      )}
+    </div>
+  </section>
+))}
+
+<style>
+  .hero { position: relative; isolation: isolate; padding-block: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)) clamp(3.5rem, 7vw, 6rem); border-bottom: 1px solid var(--line); overflow: clip; }
+  .hero.compact { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 85% 10%, rgb(0 107 255 / 0.22), transparent 70%), radial-gradient(90% 60% at 15% 100%, var(--midnight), transparent 70%); }
+  .copy { display: grid; gap: 1.75rem; justify-items: start; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.625rem; font-size: var(--fs-small); letter-spacing: 0.08em; color: var(--text-muted); }
+  .crumbs a { color: var(--platinum); padding-block: 0.25rem; border-bottom: 1px solid transparent; transition: border-color var(--dur-2); }
+  .crumbs a:hover, .crumbs a:focus-visible { border-color: var(--electric); }
+  .title { font-size: clamp(2.5rem, 6.6vw, 6rem); font-weight: 700; text-wrap: balance; max-width: 16em; }
+  .compact .title { font-size: clamp(2.5rem, 5.4vw, 4.75rem); }
+  .title span { display: block; padding-bottom: 0.08em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+
+  .head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); }
+  .split .head { margin-bottom: 0; align-self: start; }
+  .sticky-head { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .statement { display: grid; gap: 1.5rem; justify-items: start; }
+  .statement .muted { font-size: var(--fs-lead); line-height: 1.6; max-width: 34em; }
+
+  .rows { border-top: 1px solid var(--line-strong); }
+  .row { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: baseline; padding-block: clamp(1.75rem, 3.2vw, 2.75rem); border-bottom: 1px solid var(--line); position: relative; }
+  .row::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px; background: linear-gradient(90deg, var(--electric), transparent 60%); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-3) var(--ease-expo); }
+  .row:hover::after { transform: scaleX(1); }
+  .num { font-size: var(--fs-small); letter-spacing: var(--track-caps); color: var(--accent-text); }
+  .row-title { font-size: clamp(1.75rem, 3.2vw, 2.75rem); }
+  .row-body { font-size: var(--fs-lead); line-height: 1.6; max-width: 34em; }
+  .note { margin-top: 2rem; font-size: var(--fs-small); max-width: 36em; }
+
+  .k-principles { background: linear-gradient(180deg, var(--bg-raised), var(--obsidian)); border-block: 1px solid var(--line); }
+  .principles { display: grid; gap: clamp(1.25rem, 2vw, 1.75rem); }
+  .principle { display: grid; gap: 0.75rem; padding: clamp(1.5rem, 2.6vw, 2.5rem); border: 1px solid var(--line); background: linear-gradient(160deg, rgb(201 206 214 / 0.06) 0%, transparent 40%), var(--midnight); }
+  .principle-title { font-size: clamp(1.375rem, 2.2vw, 2rem); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+  .card { display: grid; gap: 1.5rem; align-content: space-between; min-height: clamp(15rem, 24vw, 20rem); height: 100%; padding: clamp(1.75rem, 3vw, 3rem); border: 1px solid var(--line-strong); background: radial-gradient(90% 90% at 100% 100%, rgb(0 107 255 / 0.22), transparent 70%), var(--bg-raised); transition: border-color var(--dur-2), transform var(--dur-2) var(--ease-out); }
+  .card:hover, .card:focus-visible { border-color: var(--electric); transform: translateY(-4px); }
+  .card-label { font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--accent-text); }
+  .card-body { font-size: clamp(1.5rem, 2.8vw, 2.5rem); line-height: 1.12; max-width: 16em; }
+  .card-cta { display: inline-flex; align-items: center; gap: 0.625rem; font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; }
+  .card-cta :global(svg) { width: 1rem; height: 1rem; transition: transform var(--dur-2) var(--ease-out); }
+  .card:hover .card-cta :global(svg), .card:focus-visible .card-cta :global(svg) { transform: translateX(4px); }
+
+  .k-empty { padding-bottom: 0; }
+  .empty { display: grid; gap: 1.25rem; justify-items: center; text-align: center; padding: clamp(3rem, 7vw, 6rem) var(--gutter); border: 1px solid var(--line); background: radial-gradient(60% 90% at 50% 100%, rgb(0 107 255 / 0.16), transparent 70%), var(--bg-raised); }
+  .empty svg { width: 5rem; stroke: var(--electric); stroke-width: 1; filter: drop-shadow(0 0 10px rgb(0 191 255 / 0.5)); }
+  .empty-title { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+  .empty .muted { max-width: 32em; font-size: var(--fs-lead); }
+
+  .links { border-top: 1px solid var(--line-strong); max-width: 60rem; }
+  .linkrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 1.25rem; gap: 1rem 2rem; align-items: center; padding-block: 2rem; border-bottom: 1px solid var(--line); }
+  .linkrow-title { font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
+  .linkrow :global(svg) { width: 1.25rem; height: 1.25rem; color: var(--accent-text); transition: transform var(--dur-2) var(--ease-out); }
+  .linkrow:hover :global(svg), .linkrow:focus-visible :global(svg) { transform: translateX(4px); }
+
+  .prose { max-width: 44rem; display: grid; gap: 2.5rem; }
+  .prose section { display: grid; gap: 1rem; }
+  .prose p { color: var(--platinum); line-height: 1.75; }
+  .prose .updated { color: var(--text-muted); font-size: var(--fs-small); letter-spacing: 0.08em; }
+  .prose-h { font-size: clamp(1.375rem, 2vw, 1.75rem); }
+
+  .form-wrap { max-width: 52rem; }
+  .form-title { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 1.5rem; }
+  .closed { display: flex; gap: 0.875rem; align-items: baseline; padding: 1.25rem 1.5rem; margin-bottom: 2rem; border: 1px solid var(--line-strong); border-left: 2px solid var(--electric); background: var(--midnight); color: var(--silver); line-height: 1.6; }
+  .closed-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--electric); box-shadow: 0 0 10px var(--electric); transform: translateY(-0.1em); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  fieldset:disabled { opacity: 0.55; }
+  .field { display: grid; gap: 0.5rem; align-content: start; }
+  .field.wide { grid-column: 1 / -1; }
+  label { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--platinum); }
+  .opt { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-muted); }
+  input, select, textarea { width: 100%; font: inherit; color: var(--silver); background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: 0; padding: 0.875rem 1rem; min-height: 3.25rem; transition: border-color var(--dur-2), background-color var(--dur-2); }
+  textarea { resize: vertical; line-height: 1.6; }
+  input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: var(--platinum); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--electric); background: var(--midnight); }
+  :disabled { cursor: not-allowed; }
+  .hint { font-size: var(--fs-small); color: var(--text-muted); }
+  .submit { justify-items: start; gap: 1rem; margin-top: 0.5rem; }
+
+  @media (max-width: 899px) {
+    .split { grid-template-columns: 1fr; }
+    .sticky-head { position: static; }
+    .row { grid-template-columns: 1fr; gap: 0.75rem; }
+    .linkrow { grid-template-columns: minmax(0, 1fr) 1.25rem; }
+    .linkrow .muted { grid-column: 1; grid-row: 2; }
+  }
+  @media (max-width: 599px) {
+    .cards, fieldset { grid-template-columns: 1fr; }
+    .actions { width: 100%; } .actions .btn { flex: 1 1 100%; }
+    .submit .btn { width: 100%; }
+  }
+</style>
+
+<script>
+  // Progressive enhancement: build a readable email (subject + labelled lines) instead of the browser's raw text/plain post.
+  document.querySelectorAll<HTMLFormElement>('form[data-mail-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      if (!form.reportValidity()) return;
+      e.preventDefault();
+      const lines = [...new FormData(form).entries()].map(([k, v]) => `${k}: ${String(v).trim()}`);
+      const href = `mailto:${form.dataset.mailForm}?subject=${encodeURIComponent(form.dataset.subject ?? '')}&body=${encodeURIComponent(lines.join('\n\n'))}`;
+      window.location.href = href;
+    });
+  });
+</script>

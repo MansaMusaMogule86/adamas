@@ -49,6 +49,13 @@
 - Copy is in `businessPages` (`site.ts`). Talent/Media/Labs reuse the homepage pillars; Ventures and Intelligence pillars and all "approach" statements were **drafted here and need the owner's review**. No clients, numbers, case studies, products or imagery are shown; each page says that work will be published once approved.
 - Calls to action point to `/apply`, `/brand-brief`, `/partnerships`, `/contact`, which are still placeholders.
 
+### Remaining pages (2026-12-10)
+- Owner asked for all missing pages. Built from `src/data/pages.ts` + `ContentPage.astro`: About, Talent Network, For Creators, For Brands, Partnerships, Insights, Contact, Creator Application, Brand Brief, Legal hub, Privacy, Terms, Cookies. Careers remains private (no vacancies supplied).
+- **Forms are switched off** (owner: no inbox address yet). Fields are shown disabled with a notice. Setting `brand.contactEmail` in `site.ts` turns all three on; they then open the visitor's email app (no server, nothing stored).
+- **Legal pages are plain-language drafts** written here from how the site behaves (no cookies, analytics or third-party requests). Not reviewed by a lawyer; no governing law or company address is stated because none was supplied. They are `noindex`.
+- Talent Network and Insights show honest empty states (no profiles or articles exist); Insights is `noindex` while empty.
+- Copy on these pages reuses homepage wording where it exists; the rest was drafted here and needs the owner's review. No people, clients, numbers or case studies appear.
+
 ### Blockers
 1. Scrolltide: resolved. Discovery run 2026-12-10; three items retrieved and adapted (shader `mercury-cobalt`, `focus-reveal`, `wordmark-bleed`); 4 of 40 daily items used. Scrolltide commercial-use terms still to be confirmed by the owner (no licence text in the prompts).
 2. **Approved assets missing** — see `docs/ASSET_MANIFEST.md`.

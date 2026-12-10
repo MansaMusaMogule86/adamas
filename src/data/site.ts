@@ -6,6 +6,8 @@ export const brand = {
   legalName: 'ADAMAS Talent & Media LLC',
   short: 'ADAMAS',
   tagline: 'Beyond Influence.',
+  /** Inbox for the contact / application / brief forms. Empty = forms are shown but switched off. */
+  contactEmail: '' as string,
   description:
     'A next-generation talent and media company building creators, brands and the technology that powers the new entertainment economy.',
 } as const;
@@ -20,29 +22,30 @@ export interface RouteDef {
   state: PublicationState;
 }
 
-// The 22-route architecture. Homepage and the business pages are active; the rest are placeholders.
+// The route architecture. Everything is built except Careers (private until there are real vacancies).
+// Whether a built page is indexable is decided per page (see `noindex` in pages.ts).
 export const routes: RouteDef[] = [
   { path: '/', title: 'Home', objective: 'Cinematic flagship', state: 'active' },
-  { path: '/about', title: 'About', objective: 'Architectural editorial narrative', state: 'coming-soon' },
+  { path: '/about', title: 'About', objective: 'Architectural editorial narrative', state: 'active' },
   { path: '/businesses', title: 'Our Businesses', objective: 'Interactive ecosystem', state: 'active' },
   { path: '/businesses/talent', title: 'ADAMAS Talent', objective: 'Luxury editorial portfolio', state: 'active' },
   { path: '/businesses/media', title: 'ADAMAS Media', objective: 'Cinematic production showcase', state: 'active' },
   { path: '/businesses/labs', title: 'ADAMAS Labs', objective: 'Technology storytelling', state: 'active' },
   { path: '/businesses/ventures', title: 'ADAMAS Ventures', objective: 'Brand incubation storytelling', state: 'active' },
   { path: '/businesses/intelligence', title: 'ADAMAS Intelligence', objective: 'Refined data visualization', state: 'active' },
-  { path: '/talent', title: 'Talent Network', objective: 'Approved talent grid and filtering', state: 'coming-soon' },
-  { path: '/creators', title: 'For Creators', objective: 'Recruitment benefits and conversion', state: 'coming-soon' },
-  { path: '/brands', title: 'For Brands', objective: 'Commercial capabilities and campaigns', state: 'coming-soon' },
-  { path: '/apply', title: 'Creator Application', objective: 'Accessible creator application', state: 'coming-soon' },
-  { path: '/brand-brief', title: 'Brand Brief', objective: 'Accessible commercial inquiry', state: 'coming-soon' },
-  { path: '/partnerships', title: 'Partnerships', objective: 'Executive collaboration', state: 'coming-soon' },
-  { path: '/insights', title: 'Insights', objective: 'Editorial magazine', state: 'coming-soon' },
+  { path: '/talent', title: 'Talent Network', objective: 'Approved talent grid and filtering', state: 'active' },
+  { path: '/creators', title: 'For Creators', objective: 'Recruitment benefits and conversion', state: 'active' },
+  { path: '/brands', title: 'For Brands', objective: 'Commercial capabilities and campaigns', state: 'active' },
+  { path: '/apply', title: 'Creator Application', objective: 'Accessible creator application', state: 'active' },
+  { path: '/brand-brief', title: 'Brand Brief', objective: 'Accessible commercial inquiry', state: 'active' },
+  { path: '/partnerships', title: 'Partnerships', objective: 'Executive collaboration', state: 'active' },
+  { path: '/insights', title: 'Insights', objective: 'Editorial magazine', state: 'active' },
   { path: '/careers', title: 'Careers', objective: 'Real vacancies only', state: 'private' },
-  { path: '/contact', title: 'Contact', objective: 'Minimal inquiry experience', state: 'coming-soon' },
-  { path: '/legal', title: 'Legal', objective: 'Legal center', state: 'coming-soon' },
-  { path: '/legal/privacy', title: 'Privacy Policy', objective: 'Approved privacy policy', state: 'coming-soon' },
-  { path: '/legal/terms', title: 'Terms', objective: 'Approved terms', state: 'coming-soon' },
-  { path: '/legal/cookies', title: 'Cookie Policy', objective: 'Approved cookie policy', state: 'coming-soon' },
+  { path: '/contact', title: 'Contact', objective: 'Minimal inquiry experience', state: 'active' },
+  { path: '/legal', title: 'Legal', objective: 'Legal center', state: 'active' },
+  { path: '/legal/privacy', title: 'Privacy Policy', objective: 'Approved privacy policy', state: 'active' },
+  { path: '/legal/terms', title: 'Terms', objective: 'Approved terms', state: 'active' },
+  { path: '/legal/cookies', title: 'Cookie Policy', objective: 'Approved cookie policy', state: 'active' },
 ];
 
 export const capabilities = [
