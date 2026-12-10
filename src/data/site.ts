@@ -8,7 +8,6 @@ export const brand = {
   tagline: 'Beyond Influence.',
   description:
     'A next-generation talent and media company building creators, brands and the technology that powers the new entertainment economy.',
-  divafansUrl: 'https://divafans.io',
 } as const;
 
 /** active = published · coming-soon = honest placeholder, noindex · private = not built */
@@ -29,7 +28,6 @@ export const routes: RouteDef[] = [
   { path: '/businesses/talent', title: 'ADAMAS Talent', objective: 'Luxury editorial portfolio', state: 'coming-soon' },
   { path: '/businesses/media', title: 'ADAMAS Media', objective: 'Cinematic production showcase', state: 'coming-soon' },
   { path: '/businesses/labs', title: 'ADAMAS Labs', objective: 'Technology storytelling', state: 'coming-soon' },
-  { path: '/businesses/divafans', title: 'DivaFans', objective: 'Independent product identity', state: 'coming-soon' },
   { path: '/businesses/ventures', title: 'ADAMAS Ventures', objective: 'Brand incubation storytelling', state: 'coming-soon' },
   { path: '/businesses/intelligence', title: 'ADAMAS Intelligence', objective: 'Refined data visualization', state: 'coming-soon' },
   { path: '/talent', title: 'Talent Network', objective: 'Approved talent grid and filtering', state: 'coming-soon' },
@@ -60,7 +58,6 @@ export const businesses = [
   { slug: 'talent', name: 'ADAMAS Talent', focus: 'Talent management', body: 'Representation and long-term career development for digital talent.' },
   { slug: 'media', name: 'ADAMAS Media', focus: 'Media production', body: 'Production, user-generated content and campaign creative for brands and creators.' },
   { slug: 'labs', name: 'ADAMAS Labs', focus: 'Technology & AI', body: 'The technology and AI tooling that sits behind the group’s work.' },
-  { slug: 'divafans', name: 'DivaFans', focus: 'Flagship platform', body: 'Our flagship platform. It operates under its own independent brand.' },
   { slug: 'ventures', name: 'ADAMAS Ventures', focus: 'Brand development', body: 'Developing and incubating brands alongside the talent who lead them.' },
   { slug: 'intelligence', name: 'ADAMAS Intelligence', focus: 'Data & insight', body: 'Data and insight that inform creative and commercial decisions.' },
 ] as const;
@@ -83,12 +80,6 @@ export const techThemes = [
   { title: 'Platform engineering', body: 'The products our businesses and creators run on.' },
   { title: 'Insight', body: 'Clear signals for better creative and commercial decisions.' },
 ] as const;
-
-// DivaFans: features and screenshots are shown ONLY when verified material is supplied.
-export const divafans = {
-  features: [] as { title: string; body: string }[],
-  screenshots: [] as { src: string; alt: string; width: number; height: number }[],
-};
 
 // Insights: section renders only when approved editorial content exists.
 export const insights = [] as { title: string; href: string; category: string; date: string }[];

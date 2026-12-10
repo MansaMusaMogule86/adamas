@@ -6,7 +6,7 @@ Read `ADAMAS_SCROLLTIDE_MASTER_PROMPT.md` (the spec) and `WORKLOG.md` (current s
 Astro 5, TypeScript (strict), static output. No UI framework, no animation library, no CSS framework. Fonts self-hosted via Fontsource (Playfair Display, Montserrat — both SIL OFL; two families is the limit).
 
 ## Layout
-- `src/data/site.ts` — single source of truth: brand facts, 22 routes + publication state, all homepage copy.
+- `src/data/site.ts` — single source of truth: brand facts, routes + publication state, all homepage copy.
 - `src/styles/tokens.css` — colour, type, space, **motion tokens**. `global.css` — base, buttons, reveal system.
 - `src/components/` — one file per homepage section, scoped styles, small inline scripts.
 - `src/scripts/` — `nav.ts`, `motion.ts`, `shader.ts` (the single signature shader).
@@ -14,8 +14,8 @@ Astro 5, TypeScript (strict), static output. No UI framework, no animation libra
 - `tests/` — Playwright + axe scripts. `docs/` — brand, motion, assets, Scrolltide records.
 
 ## Hard rules
-1. **Never invent facts.** No statistics, talent, testimonials, addresses, registration details, features or screenshots. Unknown content stays empty in `site.ts` and the UI hides it (see `insights`, `divafans.features`).
-2. **Brand:** obsidian / midnight / sapphire / electric blue / platinum / silver-white only. No gold or pink. DivaFans keeps its own neutral identity — never apply ADAMAS sapphire to it.
+1. **Never invent facts.** No statistics, talent, testimonials, addresses, registration details, features or screenshots. Unknown content stays empty in `site.ts` and the UI hides it (see `insights`).
+2. **Brand:** obsidian / midnight / sapphire / electric blue / platinum / silver-white only. No gold or pink. DivaFans was removed from the site at the owner's request (2026-12-10) — do not re-add it without the owner asking.
 3. **Assets:** only approved files. Current hero scene and header emblem are *provisional crops of the mockup* (owner asked for the hero to match it, 2026-12-10); replace when masters arrive (`docs/ASSET_MANIFEST.md`). Never show the mockup's baked-in text, nav or icons — those parts stay cropped or masked out and all text is live HTML.
 4. **Motion:** use tokens only. No scroll hijacking, loaders or blocking transitions. Content must be visible without JS and under reduced motion. One shader maximum, with static fallback.
 5. **Scope:** do not design the remaining routes until the homepage is approved. Do not merge to `main`, deploy, or touch DivaFans infrastructure without the owner's approval.

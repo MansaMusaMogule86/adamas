@@ -20,7 +20,6 @@
 | Mobile compositions for businesses / media / labs | — | — |
 | ADAMAS logo (SVG, horizontal + mark) | Header, footer, favicon | Text wordmark |
 | Social preview image (1200 × 630) | all | `twitter:card` is `summary`, no `og:image` |
-| DivaFans logo and real product screenshots | DivaFans section | Section shows name + link only |
 | Approved talent profiles / category imagery | Talent | Four working-principle cards, no people shown |
 | Approved editorial content | Insights | Section and nav item hidden |
 
