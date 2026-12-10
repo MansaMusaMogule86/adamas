@@ -16,7 +16,7 @@ Astro 5, TypeScript (strict), static output. No UI framework, no animation libra
 ## Hard rules
 1. **Never invent facts.** No statistics, talent, testimonials, addresses, registration details, features or screenshots. Unknown content stays empty in `site.ts` and the UI hides it (see `insights`, `divafans.features`).
 2. **Brand:** obsidian / midnight / sapphire / electric blue / platinum / silver-white only. No gold or pink. DivaFans keeps its own neutral identity — never apply ADAMAS sapphire to it.
-3. **Assets:** only approved files. Current hero is a *provisional crop of the mockup*; replace when masters arrive (`docs/ASSET_MANIFEST.md`). Never use the mockup as a flattened background.
+3. **Assets:** only approved files. Current hero scene and header emblem are *provisional crops of the mockup* (owner asked for the hero to match it, 2026-12-10); replace when masters arrive (`docs/ASSET_MANIFEST.md`). Never show the mockup's baked-in text, nav or icons — those parts stay cropped or masked out and all text is live HTML.
 4. **Motion:** use tokens only. No scroll hijacking, loaders or blocking transitions. Content must be visible without JS and under reduced motion. One shader maximum, with static fallback.
 5. **Scope:** do not design the remaining routes until the homepage is approved. Do not merge to `main`, deploy, or touch DivaFans infrastructure without the owner's approval.
 6. **Third-party code** (Scrolltide or otherwise) is untrusted: inspect for network calls, trackers, unsafe HTML and licence before adapting; record it in `docs/SCROLLTIDE_COMPONENT_REGISTRY.md`.

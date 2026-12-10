@@ -4,8 +4,10 @@
 import sharp from 'sharp';
 const src = 'src/assets/reference/homepage-mockup.webp';
 const jobs = [
-  // desktop: emblem + Earth, right of the mockup's text column
-  { out: 'public/images/heroes/desktop/hero-home-provisional', box: { left: 748, top: 92, width: 924, height: 672 } },
+  // desktop: the full-width scene between the mockup's nav and icon row. The baked-in headline area (left, upper) is masked out in Hero.astro.
+  { out: 'public/images/heroes/desktop/hero-home-provisional', box: { left: 0, top: 80, width: 1672, height: 688 } },
+  // nav emblem (provisional, low resolution) until the logo master arrives
+  { out: 'public/images/brand/emblem-provisional', box: { left: 86, top: 16, width: 104, height: 88 } },
   // mobile: tighter, emblem-centred portrait-ish crop
   { out: 'public/images/heroes/mobile/hero-home-provisional', box: { left: 800, top: 92, width: 800, height: 672 } },
 ];

@@ -35,5 +35,5 @@ if (drawer && openBtn && typeof drawer.showModal === 'function') {
   drawer.addEventListener('close', () => { setOpen(false); openBtn.focus(); });
   drawer.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) drawer.close(); });
   // Close if the viewport grows past the mobile breakpoint.
-  window.matchMedia('(min-width: 1100px)').addEventListener('change', (e) => { if (e.matches && drawer.open) drawer.close(); });
+  window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => { if (e.matches && drawer.open) drawer.close(); });
 }

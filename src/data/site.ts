@@ -7,7 +7,7 @@ export const brand = {
   short: 'ADAMAS',
   tagline: 'Beyond Influence.',
   description:
-    'We build talent, brands and the technology powering the next generation of digital influence.',
+    'A next-generation talent and media company building creators, brands and the technology that powers the new entertainment economy.',
   divafansUrl: 'https://divafans.io',
 } as const;
 
@@ -38,7 +38,7 @@ export const routes: RouteDef[] = [
   { path: '/apply', title: 'Creator Application', objective: 'Accessible creator application', state: 'coming-soon' },
   { path: '/brand-brief', title: 'Brand Brief', objective: 'Accessible commercial inquiry', state: 'coming-soon' },
   { path: '/partnerships', title: 'Partnerships', objective: 'Executive collaboration', state: 'coming-soon' },
-  { path: '/insights', title: 'Insights', objective: 'Editorial magazine', state: 'private' },
+  { path: '/insights', title: 'Insights', objective: 'Editorial magazine', state: 'coming-soon' },
   { path: '/careers', title: 'Careers', objective: 'Real vacancies only', state: 'private' },
   { path: '/contact', title: 'Contact', objective: 'Minimal inquiry experience', state: 'coming-soon' },
   { path: '/legal', title: 'Legal', objective: 'Legal center', state: 'coming-soon' },
@@ -51,8 +51,8 @@ export const capabilities = [
   { icon: 'talent', label: 'Talent Management' },
   { icon: 'media', label: 'Media Production' },
   { icon: 'tech', label: 'Technology & AI' },
-  { icon: 'brand', label: 'Brand Development' },
-  { icon: 'creator', label: 'Creator Monetization' },
+  { icon: 'brand', label: 'Brand Ventures' },
+  { icon: 'creator', label: 'Creator Ecosystem' },
 ] as const;
 
 // Descriptions state each business's focus; they make no performance or scale claims.
@@ -100,4 +100,5 @@ export const nav = [
   { label: 'Talent Network', href: '/talent' },
   { label: 'For Creators', href: '/creators' },
   { label: 'For Brands', href: '/brands' },
+  { label: 'Insights', href: '/insights' },
 ] as const;

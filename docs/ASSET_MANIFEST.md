@@ -4,7 +4,8 @@
 | File | Route | Source | Approval | Dimensions | Size | Focal point | Alt text | Restrictions |
 |---|---|---|---|---|---|---|---|---|
 | `src/assets/reference/homepage-mockup.webp` | — (not served) | Supplied by owner in session, 2026-12-10 | Layout reference | 1672 × 941 | 229.5 KB | — | — | Reference only. Never use as a page background. |
-| `public/images/heroes/desktop/hero-home-provisional.avif` / `.webp` | `/` ≥ 768 px | Crop of mockup (x748 y92 924×672) via `scripts/derive-hero.mjs` | **Provisional** | 924 × 672 | 46.9 / 80.8 KB | Diamond, ~50 % x, 68 % y | `""` (decorative; heading carries meaning) | Low resolution — soft above ~1600 px wide. Replace with master. |
+| `public/images/heroes/desktop/hero-home-provisional.avif` / `.webp` | `/` ≥ 768 px | Full-width crop of mockup (x0 y80 1672×688) via `scripts/derive-hero.mjs`; the mockup's baked-in headline area is masked out in CSS | **Provisional** | 1672 × 688 | see file | Diamond, ~71 % x, 80 % y | `""` (decorative; heading carries meaning) | Low resolution — soft above ~1600 px wide. Replace with master. |
+| `public/images/brand/emblem-provisional.webp` / `.avif` | header logo mark | Crop of mockup nav logo (x86 y16 104×88) | **Provisional** | 104 × 88 | small | — | `""` (name is in the link text) | Very low resolution. Replace with the logo master (SVG). |
 | `public/images/heroes/mobile/hero-home-provisional.avif` / `.webp` | `/` < 768 px | Crop of mockup (x800 y92 800×672) | **Provisional** | 800 × 672 | 43.1 / 74.0 KB | Diamond, centre | `""` | As above. |
 | `public/favicon.svg` | all | Placeholder letter "A" | Placeholder | vector | <1 KB | — | — | Replace with approved mark. |
 

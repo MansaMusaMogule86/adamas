@@ -7,9 +7,10 @@ const { current = '/' } = Astro.props;
 <div class="header-sentinel" data-header-sentinel aria-hidden="true"></div>
 <header class="site-header" data-header>
   <div class="bar container">
-    <a class="wordmark" href="/" aria-label={`${brand.name} — home`}>
-      <span class="wm-name">ADAMAS</span>
-      <span class="wm-sub">Talent &amp; Media</span>
+    <a class="wordmark" href="/" aria-label={`${brand.legalName} — home`}>
+      <img class="wm-mark" src="/images/brand/emblem-provisional.webp" width="104" height="88" alt="" />
+      <span class="wm-text"><span class="wm-name">ADAMAS</span>
+      <span class="wm-sub">Talent &amp; Media LLC</span></span>
     </a>
 
     <nav class="primary" aria-label="Primary">
@@ -74,14 +75,17 @@ const { current = '/' } = Astro.props;
   .header-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 5rem; pointer-events: none; }
   .site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h); transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), backdrop-filter var(--dur-2); border-bottom: 1px solid transparent; }
   .site-header.is-scrolled, .site-header:has(.mega[open]) { background: rgb(3 5 8 / 0.86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); }
-  .bar { height: 100%; display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem); }
+  .bar { height: 100%; display: flex; align-items: center; gap: 1rem; }
 
-  .wordmark { display: grid; line-height: 1; margin-right: auto; padding-block: 0.5rem; }
+  .wordmark { display: flex; align-items: center; gap: 0.75rem; flex: none; line-height: 1; margin-right: auto; padding-block: 0.5rem; }
+  .wm-mark { height: 2.75rem; width: auto; mix-blend-mode: screen; }
+  .wm-text { display: grid; }
   .wm-name { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; letter-spacing: 0.2em; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .wm-sub { font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--platinum); margin-top: 0.375rem; }
+  .wm-sub { white-space: nowrap; font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--platinum); margin-top: 0.375rem; }
 
-  .primary-list { display: flex; align-items: center; gap: clamp(0.25rem, 1.4vw, 1.5rem); }
-  .primary-list > li > a, .mega summary { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.625rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); position: relative; cursor: pointer; white-space: nowrap; }
+  .primary-list { display: flex; align-items: center; gap: 0; }
+  .bar :global(svg), .bar > :global(.btn) { flex: none; }
+  .primary-list > li > a, .mega summary { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); position: relative; cursor: pointer; white-space: nowrap; }
   .primary-list > li > a::after, .mega summary::after { content: ''; position: absolute; left: 0.625rem; right: 0.625rem; bottom: 0.25rem; height: 1px; background: var(--electric); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-2) var(--ease-out); }
   .primary-list > li > a:hover::after, .primary-list > li > a:focus-visible::after, .primary-list > li > a[aria-current='page']::after, .mega summary:hover::after, .mega[open] summary::after { transform: scaleX(1); }
   .mega summary { list-style: none; user-select: none; }
@@ -105,7 +109,7 @@ const { current = '/' } = Astro.props;
   .menu-btn { display: none; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid var(--line-strong); border-radius: 3px; }
   .menu-fallback { display: none; }
 
-  @media (max-width: 1099px) {
+  @media (max-width: 1359px) {
     .primary, .header-cta { display: none; }
     .menu-btn { display: grid; }
     :global(html:not(.js)) .menu-btn { display: none; }
