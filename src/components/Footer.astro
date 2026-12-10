@@ -30,7 +30,7 @@ const groups = [
       <li><a href="/legal/cookies">Cookies</a></li>
     </ul>
   </div>
-  <!-- Oversized wordmark cropped by the bottom edge. Adapted from Scrolltide "Wordmark Bleed" (slug wordmark-bleed). -->
+  <!-- Oversized wordmark shown in full (owner asked for the whole word to be visible). Adapted from Scrolltide "Wordmark Bleed" (slug wordmark-bleed). -->
   <div class="bleed" aria-hidden="true"><span>ADAMAS</span></div>
 </footer>
 
@@ -46,10 +46,10 @@ const groups = [
   .base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--text-muted); }
   .legal { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   .legal a { font-size: var(--fs-small); }
-  .bleed { position: relative; overflow: hidden; height: clamp(3.75rem, 12.5vw, 13.5rem); margin-top: clamp(1rem, 3vw, 3rem);
+  .bleed { position: relative; overflow: hidden; height: clamp(5.2rem, 20vw, 21.75rem); margin-top: clamp(1rem, 3vw, 3rem);
     background: radial-gradient(60% 130% at 50% 125%, rgb(0 107 255 / 0.32) 0%, rgb(0 107 255 / 0) 62%); }
   .bleed span { position: absolute; left: 50%; top: 0; transform: translateX(-50%); padding-left: 0.12em; font-family: var(--font-display); font-weight: 500; font-size: clamp(4.5rem, 17.5vw, 19rem); line-height: 1; letter-spacing: 0.12em; white-space: nowrap; user-select: none;
-    background: linear-gradient(180deg, #e5e8ef 0%, #c9ced6 28%, #6f7f9a 58%, #0a1c3a 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    background: linear-gradient(180deg, #e5e8ef 0%, #c9ced6 28%, #8f9bb0 62%, #55668a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   @media (max-width: 899px) { .top { grid-template-columns: 1fr; } }
   @media (max-width: 559px) { .cols { grid-template-columns: 1fr 1fr; } }
 </style>
