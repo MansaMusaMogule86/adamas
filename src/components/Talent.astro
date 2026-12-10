@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+import { talentPillars } from '../data/site';
+---
+<section class="section talent" id="talent" aria-labelledby="talent-title">
+  <div class="container head">
+    <div class="head-copy">
+      <p class="eyebrow" data-reveal>ADAMAS Talent</p>
+      <h2 id="talent-title" class="display h2" data-reveal style="--i:1">Talent Is the <span class="blue">Beginning.</span></h2>
+      <p class="lead" data-reveal style="--i:2">Everything we build starts with people. This is how we work with the talent we represent.</p>
+    </div>
+    <div class="controls" data-gallery-controls hidden>
+      <button type="button" class="ctl" data-dir="-1"><Icon name="arrow" /><span class="visually-hidden">Previous</span></button>
+      <button type="button" class="ctl" data-dir="1"><Icon name="arrow" /><span class="visually-hidden">Next</span></button>
+    </div>
+  </div>
+
+  <ul class="rail" data-gallery tabindex="0" aria-label="How we work with talent">
+    {talentPillars.map((p, i) => (
+      <li class="card" data-reveal style={`--i:${i}`}>
+        <span class="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <div class="card-txt">
+          <h3 class="display card-title">{p.title}</h3>
+          <p class="muted">{p.body}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="container foot">
+    <p class="note muted">Individual talent profiles will be published here once each has been approved.</p>
+    <a class="link-arrow" href="/talent">Talent Network <Icon name="arrow" /></a>
+  </div>
+</section>
+
+<style>
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .head-copy { display: grid; gap: 1.5rem; }
+  .controls { display: flex; gap: 0.75rem; flex: none; }
+  .controls[hidden] { display: none; }
+  .ctl { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; transition: border-color var(--dur-2), background-color var(--dur-2), opacity var(--dur-2); }
+  .ctl :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .ctl[data-dir='-1'] :global(svg) { transform: rotate(180deg); }
+  .ctl:hover:not(:disabled), .ctl:focus-visible { border-color: var(--electric); background: rgb(0 191 255 / 0.08); }
+  .ctl:disabled { opacity: 0.35; cursor: default; }
+
+  .rail { display: flex; gap: clamp(1rem, 2vw, 1.75rem); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); padding-block: 0.5rem; }
+  .rail::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 clamp(16.5rem, 30vw, 24rem); aspect-ratio: 3 / 4; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.5rem, 2.4vw, 2.25rem); border: 1px solid var(--line); background: linear-gradient(160deg, rgb(201 206 214 / 0.07) 0%, transparent 38%), linear-gradient(0deg, var(--midnight), var(--bg-raised) 70%); overflow: hidden; }
+  .card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgb(229 232 239 / 0.09) 50%, transparent 60%); transform: translateX(-100%); transition: transform var(--dur-4) var(--ease-expo); pointer-events: none; }
+  .card:hover::after { transform: translateX(100%); }
+  .idx { font-family: var(--font-display); font-size: clamp(4rem, 8vw, 7rem); line-height: 0.9; color: transparent; -webkit-text-stroke: 1px var(--line-strong); }
+  .card-txt { display: grid; gap: 0.75rem; }
+  .card-title { font-size: var(--fs-h3); font-size: clamp(1.5rem, 2.2vw, 2rem); }
+
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); }
+  .note { font-size: var(--fs-small); max-width: 32em; }
+  @media (max-width: 767px) { .head { align-items: start; } .controls { display: none !important; } }
+</style>
+
+<script>
+  // Native scroll-snap rail; buttons are a progressive enhancement (touch, wheel and keyboard scrolling work without them).
+  const rail = document.querySelector<HTMLElement>('[data-gallery]');
+  const controls = document.querySelector<HTMLElement>('[data-gallery-controls]');
+  if (rail && controls) {
+    const [prev, next] = [...controls.querySelectorAll<HTMLButtonElement>('button')];
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      controls.hidden = max <= 0;
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft >= max;
+    };
+    const step = () => (rail.querySelector<HTMLElement>('li')?.offsetWidth ?? 320) + 24;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    controls.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (btn) rail.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: smooth ? 'smooth' : 'auto' });
+    });
+    rail.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(sync).observe(rail);
+    sync();
+  }
+</script>

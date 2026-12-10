@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { insights } from '../data/site';
+// Renders nothing until approved editorial content is added to src/data/site.ts.
+---
+{insights.length > 0 && (
+  <section class="section insights" id="insights" aria-labelledby="insights-title">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Insights</p>
+      <h2 id="insights-title" class="display h2" data-reveal>Perspectives</h2>
+      <ul class="list">
+        {insights.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <a href={p.href}>
+              <span class="meta">{p.category} · {p.date}</span>
+              <span class="display t">{p.title}</span>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .insights .container { display: grid; gap: 1.75rem; }
+  .list { border-top: 1px solid var(--line); }
+  .list a { display: grid; grid-template-columns: 14rem 1fr auto; gap: 1.5rem; align-items: center; padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
+  .meta { font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .t { font-size: var(--fs-h3); }
+  @media (max-width: 767px) { .list a { grid-template-columns: 1fr auto; } .meta { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,44 @@
+# Worklog
+
+## Active milestone: 10 — Homepage preview for approval
+
+**Objective:** a working, verified homepage the owner can review before any further routes are designed.
+
+### Completed (2026-12-10)
+- Inspected repository: empty, no commits on any branch. Saved the supplied master prompt to the root.
+- Scaffolded Astro 5 + TypeScript on branch `claude/lucid-edison-pqbkn2`.
+- Brand tokens, type scale, three-level motion tokens.
+- Homepage, all sections in spec order: navigation (transparent → solid, mega menu, mobile drawer), hero, capabilities, who we are, ecosystem (sticky scroll storytelling), talent (scroll-snap gallery), media (cinematic frame), technology (signature shader + fallback), DivaFans, commercial pathways, insights (hidden — no content), closing, footer.
+- Route architecture with publication states; coming-soon placeholders; custom 404; robots; sitemap; Organization JSON-LD.
+- Test scripts and documentation set.
+
+### Decisions
+- **Astro, no React.** Every interaction is achievable with native elements (`<details>`, `<dialog>`, scroll-snap, IntersectionObserver); nothing needs hydration.
+- **No animation library.** CSS + ~3 KB of script. Scroll-linked parallax uses CSS `animation-timeline` where supported, static otherwise.
+- **Hero artwork** is cropped from the supplied mockup (emblem + Earth only, no baked text) because the master `hero-home.webp` was not provided. Marked provisional everywhere.
+- **Nav wordmark is live text**, not a logo file — no logo asset was supplied.
+- **Headline copy follows the spec**, not the mockup, where they differ (supporting line, second CTA "Work With Us", "Brand Development", "Creator Monetization").
+- **"Insights" omitted from navigation** — no approved content, per "hide if unavailable".
+- **Ecosystem inactive items are not dimmed** — dimming failed contrast; active state uses a rule + colour instead.
+- **Previews are noindex** until `SITE_URL` is set; no domain was invented.
+- Business descriptions state focus only; none is labelled live or planned because status was not supplied.
+
+### Verification (lab, this container, headless Chromium 1243, local preview server)
+- `astro check`: 0 errors, 0 warnings, 0 hints. `astro build`: 21 pages.
+- `tests/browser.mjs`: 21/21 — widths 320/375/390/430/768/1024/1440/1920 (no overflow, hero CTAs in first viewport, no clipped text, no console errors), keyboard (skip link, mega menu, Escape), drawer focus trap, header scroll state, ecosystem scroll activation, shader live, reduced motion, WebGL disabled, JavaScript disabled.
+- `tests/a11y.mjs` (axe-core, WCAG 2.0–2.2 A/AA + best practice): 0 violations on 6 states. One rule per page needs manual review (contrast of gradient-filled headings — checked by eye; axe cannot compute it).
+- Lighthouse 12 (simulated throttling, localhost — lab proxies, **not** field data):
+  - Mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 63; LCP 1.7 s, CLS 0, TBT 0 ms, FCP 1.0 s, 136 KB transferred.
+  - Desktop: Performance 100, Accessibility 100, Best Practices 100, SEO 63; LCP 0.4 s, CLS 0, TBT 0 ms.
+  - SEO 63 has a single cause: the preview is intentionally `noindex`. Not re-measured with `SITE_URL` set.
+- INP cannot be measured in the lab; TBT 0 ms is the available proxy.
+- Not tested: real devices, Safari/Firefox, screen readers, shader GPU/memory profiling on low-end mobile.
+
+### Blockers
+1. **Scrolltide MCP is not connected** to this session — `my_plan`, `list_categories`, `search_library`, `get_prompt` could not be called. No Scrolltide items were discovered, shortlisted or retrieved; allowance unknown.
+2. **Approved assets missing** — see `docs/ASSET_MANIFEST.md`.
+3. `divafans.io` is not reachable from this environment — DivaFans features/screenshots could not be verified, so none are shown.
+4. Production domain, publication state of each business, and legal copy are unknown.
+
+### Next action
+Owner reviews the homepage preview. Expansion is stopped until approval.

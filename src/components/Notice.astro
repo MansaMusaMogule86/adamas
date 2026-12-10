@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+interface Props { eyebrow: string; title: string; body: string }
+const { eyebrow, title, body } = Astro.props;
+---
+<section class="notice">
+  <div class="container inner">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="display title">{title}</h1>
+    <p class="lead">{body}</p>
+    <a class="btn btn--primary" href="/">Back to home <Icon name="arrow" /></a>
+  </div>
+</section>
+<style>
+  .notice { min-height: 80svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + 4rem) 5rem; background: radial-gradient(90% 70% at 50% 100%, var(--midnight), var(--obsidian) 70%); }
+  .inner { display: grid; gap: 1.75rem; justify-items: start; }
+  .title { font-size: var(--fs-h2); }
+</style>

@@ -1,0 +1,16 @@
+---
+// Honest placeholders for routes that exist in the architecture but are not yet designed.
+// They are noindex and excluded from the sitemap. 'private' routes are not generated at all.
+import Base from '../layouts/Base.astro';
+import Notice from '../components/Notice.astro';
+import { routes, brand } from '../data/site';
+export function getStaticPaths() {
+  return routes
+    .filter((r) => r.state === 'coming-soon')
+    .map((r) => ({ params: { slug: r.path.slice(1) }, props: { route: r } }));
+}
+const { route } = Astro.props;
+---
+<Base title={`${route.title} — ${brand.name}`} noindex current={route.path}>
+  <Notice eyebrow="In preparation" title={route.title} body="This page is not published yet. It is part of the ADAMAS site and will open once it has been completed and approved." />
+</Base>

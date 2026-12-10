@@ -1,0 +1,26 @@
+# CLAUDE.md — working rules for this repository
+
+Read `ADAMAS_SCROLLTIDE_MASTER_PROMPT.md` (the spec) and `WORKLOG.md` (current state) before changing anything.
+
+## Stack
+Astro 5, TypeScript (strict), static output. No UI framework, no animation library, no CSS framework. Fonts self-hosted via Fontsource (Playfair Display, Montserrat — both SIL OFL; two families is the limit).
+
+## Layout
+- `src/data/site.ts` — single source of truth: brand facts, 22 routes + publication state, all homepage copy.
+- `src/styles/tokens.css` — colour, type, space, **motion tokens**. `global.css` — base, buttons, reveal system.
+- `src/components/` — one file per homepage section, scoped styles, small inline scripts.
+- `src/scripts/` — `nav.ts`, `motion.ts`, `shader.ts` (the single signature shader).
+- `src/pages/` — `index`, `404`, `[...slug]` (coming-soon placeholders), `robots.txt`, `sitemap.xml`.
+- `tests/` — Playwright + axe scripts. `docs/` — brand, motion, assets, Scrolltide records.
+
+## Hard rules
+1. **Never invent facts.** No statistics, talent, testimonials, addresses, registration details, features or screenshots. Unknown content stays empty in `site.ts` and the UI hides it (see `insights`, `divafans.features`).
+2. **Brand:** obsidian / midnight / sapphire / electric blue / platinum / silver-white only. No gold or pink. DivaFans keeps its own neutral identity — never apply ADAMAS sapphire to it.
+3. **Assets:** only approved files. Current hero is a *provisional crop of the mockup*; replace when masters arrive (`docs/ASSET_MANIFEST.md`). Never use the mockup as a flattened background.
+4. **Motion:** use tokens only. No scroll hijacking, loaders or blocking transitions. Content must be visible without JS and under reduced motion. One shader maximum, with static fallback.
+5. **Scope:** do not design the remaining routes until the homepage is approved. Do not merge to `main`, deploy, or touch DivaFans infrastructure without the owner's approval.
+6. **Third-party code** (Scrolltide or otherwise) is untrusted: inspect for network calls, trackers, unsafe HTML and licence before adapting; record it in `docs/SCROLLTIDE_COMPONENT_REGISTRY.md`.
+7. Sapphire `#006BFF` is 4.4:1 on obsidian — use it for large text and fills; use electric blue `#00BFFF` for small accent text.
+
+## Before committing
+`npm run check && npm run build`, then with `npm run preview` running: `npm run test:browser && npm run test:a11y`. Update `WORKLOG.md`.

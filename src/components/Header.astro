@@ -1,0 +1,131 @@
+---
+import Icon from './Icon.astro';
+import { nav, businesses, brand } from '../data/site';
+interface Props { current?: string }
+const { current = '/' } = Astro.props;
+---
+<div class="header-sentinel" data-header-sentinel aria-hidden="true"></div>
+<header class="site-header" data-header>
+  <div class="bar container">
+    <a class="wordmark" href="/" aria-label={`${brand.name} — home`}>
+      <span class="wm-name">ADAMAS</span>
+      <span class="wm-sub">Talent &amp; Media</span>
+    </a>
+
+    <nav class="primary" aria-label="Primary">
+      <ul class="primary-list">
+        {nav.map((item) => 'mega' in item ? (
+          <li class="has-mega">
+            <details class="mega" data-mega>
+              <summary><span>{item.label}</span><Icon name="chevron" size={16} /></summary>
+              <div class="mega-panel">
+                <div class="mega-inner">
+                  <div class="mega-intro">
+                    <p class="eyebrow">Our Businesses</p>
+                    <p class="mega-title display">One Vision. Multiple Frontiers.</p>
+                    <a class="link-arrow" href={item.href}>Explore the ecosystem <Icon name="arrow" /></a>
+                  </div>
+                  <ul class="mega-list">
+                    {businesses.map((b) => (
+                      <li><a href={`/businesses/${b.slug}`}><span class="mega-name">{b.name}</span><span class="mega-focus">{b.focus}</span></a></li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </li>
+        ) : (
+          <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--ghost header-cta" href="/contact">Work With Us <Icon name="arrow" /></a>
+    <button class="menu-btn" type="button" data-drawer-open aria-haspopup="dialog" aria-controls="drawer">
+      <Icon name="menu" /><span class="visually-hidden">Open menu</span>
+    </button>
+    <a class="menu-fallback" href="#footer-nav">Menu</a>
+  </div>
+</header>
+
+<dialog class="drawer" id="drawer" data-drawer aria-label="Menu">
+  <div class="drawer-top">
+    <span class="wm-name">ADAMAS</span>
+    <button class="menu-btn" type="button" data-drawer-close><Icon name="close" /><span class="visually-hidden">Close menu</span></button>
+  </div>
+  <nav aria-label="Mobile">
+    <ul class="drawer-list">
+      {nav.map((item, i) => (
+        <li style={`--i:${i}`}>
+          <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
+          {'mega' in item && (
+            <ul class="drawer-sub">
+              {businesses.map((b) => <li><a href={`/businesses/${b.slug}`}>{b.name}</a></li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <a class="btn btn--primary drawer-cta" href="/contact">Work With Us <Icon name="arrow" /></a>
+</dialog>
+
+<style>
+  .header-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 5rem; pointer-events: none; }
+  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h); transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), backdrop-filter var(--dur-2); border-bottom: 1px solid transparent; }
+  .site-header.is-scrolled, .site-header:has(.mega[open]) { background: rgb(3 5 8 / 0.86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); }
+  .bar { height: 100%; display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem); }
+
+  .wordmark { display: grid; line-height: 1; margin-right: auto; padding-block: 0.5rem; }
+  .wm-name { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; letter-spacing: 0.2em; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wm-sub { font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--platinum); margin-top: 0.375rem; }
+
+  .primary-list { display: flex; align-items: center; gap: clamp(0.25rem, 1.4vw, 1.5rem); }
+  .primary-list > li > a, .mega summary { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.625rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); position: relative; cursor: pointer; white-space: nowrap; }
+  .primary-list > li > a::after, .mega summary::after { content: ''; position: absolute; left: 0.625rem; right: 0.625rem; bottom: 0.25rem; height: 1px; background: var(--electric); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-2) var(--ease-out); }
+  .primary-list > li > a:hover::after, .primary-list > li > a:focus-visible::after, .primary-list > li > a[aria-current='page']::after, .mega summary:hover::after, .mega[open] summary::after { transform: scaleX(1); }
+  .mega summary { list-style: none; user-select: none; }
+  .mega summary::-webkit-details-marker { display: none; }
+  .mega summary :global(svg) { transition: transform var(--dur-2) var(--ease-out); }
+  .mega[open] summary :global(svg) { transform: rotate(180deg); }
+
+  .mega-panel { position: absolute; left: 0; right: 0; top: var(--header-h); background: rgb(3 5 8 / 0.97); border-bottom: 1px solid var(--line); box-shadow: 0 2.5rem 5rem -1.25rem rgb(0 0 0 / 0.8); }
+  .mega[open] .mega-panel { animation: mega-in var(--dur-2) var(--ease-out); }
+  @keyframes mega-in { from { opacity: 0; transform: translateY(-0.5rem); } }
+  .mega-inner { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; padding-block: 2.75rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; }
+  .mega-intro { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
+  .mega-title { font-size: 2rem; }
+  .mega-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; }
+  .mega-list a { display: grid; gap: 0.25rem; padding: 1.125rem 0; border-top: 1px solid var(--line); transition: border-color var(--dur-2), padding-left var(--dur-2) var(--ease-out); }
+  .mega-list a:hover, .mega-list a:focus-visible { border-color: var(--electric); padding-left: 0.5rem; }
+  .mega-name { font-family: var(--font-display); font-size: 1.25rem; }
+  .mega-focus { font-size: var(--fs-small); color: var(--text-muted); }
+
+  .header-cta { min-height: 2.75rem; padding-inline: 1.25rem; }
+  .menu-btn { display: none; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid var(--line-strong); border-radius: 3px; }
+  .menu-fallback { display: none; }
+
+  @media (max-width: 1099px) {
+    .primary, .header-cta { display: none; }
+    .menu-btn { display: grid; }
+    :global(html:not(.js)) .menu-btn { display: none; }
+    :global(html:not(.js)) .menu-fallback { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border: 1px solid var(--line-strong); border-radius: 3px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  }
+
+  .drawer { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; padding: 0 var(--gutter) 2rem; background: var(--obsidian); color: var(--text); overflow-y: auto; overscroll-behavior: contain; }
+  .drawer[open] { display: flex; flex-direction: column; animation: drawer-in var(--dur-2) var(--ease-out); }
+  .drawer::backdrop { background: rgb(3 5 8 / 0.9); }
+  @keyframes drawer-in { from { opacity: 0; } }
+  .drawer-top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); flex: none; }
+  .drawer .menu-btn { display: grid; }
+  .drawer-list { margin-top: 1rem; }
+  .drawer-list > li { border-top: 1px solid var(--line); }
+  .drawer[open] .drawer-list > li { animation: drawer-item var(--dur-3) var(--ease-expo) both; animation-delay: calc(var(--i) * 50ms + 60ms); }
+  @keyframes drawer-item { from { opacity: 0; transform: translateY(1rem); } }
+  .drawer-list > li > a { display: flex; align-items: center; min-height: 3.75rem; font-family: var(--font-display); font-size: 1.75rem; }
+  .drawer-list a[aria-current='page'] { color: var(--electric); }
+  .drawer-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding-bottom: 1rem; }
+  .drawer-sub a { display: flex; align-items: center; min-height: 2.75rem; font-size: 0.875rem; color: var(--platinum); }
+  .drawer-cta { margin-top: auto; flex: none; }
+  .drawer nav { margin-bottom: 2rem; }
+</style>

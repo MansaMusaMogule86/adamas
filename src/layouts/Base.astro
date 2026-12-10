@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/montserrat';
+import '../styles/global.css';
+import displayFont from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+import textFont from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { brand } from '../data/site';
+
+interface Props { title: string; description?: string; noindex?: boolean; current?: string }
+const { title, description = brand.description, noindex = false, current = '/' } = Astro.props;
+const hasSite = Boolean(Astro.site);
+const canonical = hasSite ? new URL(Astro.url.pathname, Astro.site).href : null;
+// Previews (no SITE_URL) are never indexable.
+const robots = noindex || !hasSite ? 'noindex, nofollow' : 'index, follow';
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: brand.name,
+  legalName: brand.legalName,
+  slogan: brand.tagline,
+  description: brand.description,
+  ...(hasSite ? { url: Astro.site!.href } : {}),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#030508" />
+    <meta name="color-scheme" content="dark" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
+    <slot name="head" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {current === '/' && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/motion';
+      import '../scripts/nav';
+    </script>
+  </body>
+</html>

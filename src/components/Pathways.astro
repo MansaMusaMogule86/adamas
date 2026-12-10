@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="section paths" id="work-with-us" aria-labelledby="paths-title">
+  <div class="container">
+    <h2 id="paths-title" class="visually-hidden">Work with ADAMAS</h2>
+    <div class="grid">
+      <article class="path" data-reveal>
+        <p class="eyebrow">For Creators</p>
+        <h3 class="display path-title">Build a career, not just an audience.</h3>
+        <p class="muted">Tell us who you are and what you are building. Applications are reviewed by our talent team.</p>
+        <a class="btn btn--primary" href="/apply">Apply as a Creator <Icon name="arrow" /></a>
+      </article>
+      <article class="path" data-reveal style="--i:1">
+        <p class="eyebrow">For Brands</p>
+        <h3 class="display path-title">Talent, content and campaigns in one brief.</h3>
+        <p class="muted">Share your objective and we will come back with how our talent and media teams can help.</p>
+        <a class="btn btn--ghost" href="/brand-brief">Submit a Brand Brief <Icon name="arrow" /></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); }
+  .path { display: grid; gap: 1.5rem; justify-items: start; align-content: start; padding: clamp(2rem, 5vw, 4.5rem); position: relative; background: linear-gradient(180deg, rgb(7 20 38 / 0.55), transparent 70%); }
+  .path + .path { border-left: 1px solid var(--line); }
+  .path::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: linear-gradient(90deg, var(--electric), transparent 60%); opacity: 0.7; }
+  .path-title { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+  .path .muted { max-width: 28em; }
+  .path .btn { margin-top: 0.5rem; }
+  @media (max-width: 899px) { .grid { grid-template-columns: 1fr; } .path + .path { border-left: 0; border-top: 1px solid var(--line); } .path .btn { width: 100%; white-space: normal; text-align: center; } }
+</style>

@@ -1,0 +1,51 @@
+/* ADAMAS design tokens — colour, type, space and motion. See docs/BRAND_GUIDELINES.md and docs/MOTION_SYSTEM.md */
+:root {
+  /* Brand palette (approved) */
+  --obsidian: #030508;
+  --midnight: #071426;
+  --sapphire: #006bff;
+  --electric: #00bfff;
+  --platinum: #c9ced6;
+  --silver: #e5e8ef;
+
+  /* Derived roles */
+  --bg: var(--obsidian);
+  --bg-raised: #060b14;
+  --text: var(--silver);
+  --text-muted: #9aa3b2; /* 7.6:1 on obsidian */
+  --accent-text: var(--electric); /* sapphire is 4.4:1 on obsidian — large text / fills only */
+  --line: rgb(201 206 214 / 0.14);
+  --line-strong: rgb(201 206 214 / 0.32);
+  --metal: linear-gradient(175deg, #ffffff 0%, var(--silver) 30%, #8d96a5 62%, var(--platinum) 100%);
+
+  /* Type */
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-text: 'Montserrat Variable', Montserrat, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-hero: clamp(2.75rem, 8.2vw, 7.5rem);
+  --fs-h2: clamp(2rem, 4.6vw, 4.25rem);
+  --fs-h3: clamp(1.25rem, 1.9vw, 1.75rem);
+  --fs-lead: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  --fs-body: 1rem;
+  --fs-small: 0.8125rem;
+  --track-caps: 0.18em;
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --section: clamp(4.5rem, 9.5vw, 9rem);
+  --max: 82rem;
+  --header-h: 4.75rem;
+
+  /* Motion — durations */
+  --dur-1: 160ms; /* L1 interface feedback */
+  --dur-2: 320ms; /* L1 state change */
+  --dur-3: 720ms; /* L2 editorial reveal */
+  --dur-4: 1400ms; /* L3 signature */
+  /* Motion — easings */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Motion — stagger & travel */
+  --stagger: 90ms;
+  --delay-base: 80ms;
+  --reveal-y: 1.75rem;
+}

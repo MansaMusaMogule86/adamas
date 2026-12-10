@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { techThemes } from '../data/site';
+---
+<section class="section tech" id="technology" aria-labelledby="tech-title">
+  <!-- Signature shader (the only one on the site). The CSS facet field underneath is the static fallback. -->
+  <div class="field" aria-hidden="true">
+    <canvas data-shader></canvas>
+  </div>
+  <div class="container grid">
+    <div class="head">
+      <p class="eyebrow" data-reveal>ADAMAS Labs</p>
+      <h2 id="tech-title" class="display h2" data-reveal style="--i:1">Intelligence Behind <span class="blue">Influence.</span></h2>
+      <p class="lead" data-reveal style="--i:2">Technology is part of how ADAMAS works, not an afterthought. Labs builds the tools behind our talent, media and platforms.</p>
+      <a class="link-arrow" href="/businesses/labs" data-reveal style="--i:3">ADAMAS Labs <Icon name="arrow" /></a>
+    </div>
+    <ul class="themes">
+      {techThemes.map((t, i) => (
+        <li data-reveal style={`--i:${i + 1}`}>
+          <h3 class="t-title">{t.title}</h3>
+          <p class="muted">{t.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tech { isolation: isolate; overflow: clip; border-block: 1px solid var(--line); }
+  .field { position: absolute; inset: 0; z-index: -1;
+    /* Static fallback: faceted field in brand colours (shown when WebGL is unavailable, lost or motion is reduced). */
+    background:
+      linear-gradient(90deg, var(--obsidian) 0%, rgb(3 5 8 / 0.72) 45%, rgb(3 5 8 / 0.25) 100%),
+      conic-gradient(from 210deg at 72% 38%, #071426 0deg, #0a2147 55deg, #05101f 110deg, #0b2a5c 150deg, #071426 215deg, #04080f 290deg, #071426 360deg);
+  }
+  .field::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--obsidian) 0%, rgb(3 5 8 / 0.8) 42%, rgb(3 5 8 / 0.58) 100%), linear-gradient(180deg, var(--obsidian), transparent 18%, transparent 82%, var(--obsidian)); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-4) var(--ease-out); }
+  canvas:global(.is-live) { opacity: 1; }
+  .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: end; }
+  .head { display: grid; gap: 1.5rem; justify-items: start; }
+  .themes { display: grid; }
+  .themes li { display: grid; gap: 0.5rem; padding-block: 1.5rem; border-top: 1px solid var(--line-strong); }
+  .themes li:last-child { border-bottom: 1px solid var(--line-strong); }
+  .t-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); }
+  @media (max-width: 899px) { .grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  // Deferred: the shader module is only fetched when the section approaches the viewport.
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-shader]');
+  if (canvas && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        import('../scripts/shader').then((m) => m.mountFacetShader(canvas)).catch(() => {});
+      },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(canvas);
+  }
+</script>

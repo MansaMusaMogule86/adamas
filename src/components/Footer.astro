@@ -1,0 +1,50 @@
+---
+import { brand, businesses } from '../data/site';
+const year = new Date().getFullYear();
+const groups = [
+  { title: 'Company', links: [['About', '/about'], ['Our Businesses', '/businesses'], ['Talent Network', '/talent'], ['Partnerships', '/partnerships'], ['Contact', '/contact']] },
+  { title: 'Businesses', links: businesses.map((b) => [b.name, `/businesses/${b.slug}`]) },
+  { title: 'Work with us', links: [['For Creators', '/creators'], ['For Brands', '/brands'], ['Creator Application', '/apply'], ['Brand Brief', '/brand-brief']] },
+];
+---
+<footer class="footer">
+  <div class="container top">
+    <div class="id">
+      <p class="wm">ADAMAS</p>
+      <p class="tag">Beyond Influence.</p>
+    </div>
+    <nav class="cols" id="footer-nav" aria-label="Footer" tabindex="-1">
+      {groups.map((g) => (
+        <div>
+          <h2 class="col-title">{g.title}</h2>
+          <ul class="col-list">{g.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="container base">
+    <p>© {year} {brand.legalName}. All rights reserved.</p>
+    <ul class="legal">
+      <li><a href="/legal/privacy">Privacy</a></li>
+      <li><a href="/legal/terms">Terms</a></li>
+      <li><a href="/legal/cookies">Cookies</a></li>
+      <li><a href={brand.divafansUrl} target="_blank" rel="noopener">divafans.io<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--obsidian); padding-top: clamp(3.5rem, 7vw, 6rem); }
+  .top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .wm { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.2em; line-height: 1; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { margin-top: 1rem; font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--platinum); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .col-title { font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .col-list a, .legal a { display: inline-flex; align-items: center; min-height: 2.25rem; color: var(--platinum); font-size: 0.9375rem; transition: color var(--dur-1); }
+  .col-list a:hover, .col-list a:focus-visible, .legal a:hover, .legal a:focus-visible { color: #fff; }
+  .base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--text-muted); }
+  .legal { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .legal a { font-size: var(--fs-small); }
+  @media (max-width: 899px) { .top { grid-template-columns: 1fr; } }
+  @media (max-width: 559px) { .cols { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+import { businesses } from '../data/site';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="section eco" id="ecosystem" aria-labelledby="eco-title" data-eco>
+  <div class="container">
+    <header class="head">
+      <p class="eyebrow" data-reveal>The ecosystem</p>
+      <h2 id="eco-title" class="display h2" data-reveal style="--i:1">One Vision. <span class="blue">Multiple Frontiers.</span></h2>
+    </header>
+
+    <div class="stage">
+      <div class="visual" aria-hidden="true">
+        <div class="sticky">
+          <!-- Abstract facet diagram. Placeholder slot for approved hero-businesses.webp (see docs/ASSET_MANIFEST.md). -->
+          <svg class="gem" viewBox="0 0 400 350" fill="none">
+            <g class="facets">
+              <polygon data-f="0" points="110,40 170,40 100,120 20,120" />
+              <polygon data-f="1" points="170,40 230,40 300,120 100,120" />
+              <polygon data-f="2" points="230,40 290,40 380,120 300,120" />
+              <polygon data-f="3" points="20,120 100,120 200,330" />
+              <polygon data-f="4" points="100,120 300,120 200,330" />
+              <polygon data-f="5" points="300,120 380,120 200,330" />
+            </g>
+            <path class="wire" d="M110 40h180l90 80L200 330 20 120l90-80ZM20 120h360M170 40l-70 80 100 210M230 40l70 80-100 210M170 40l30 80 30-80M200 120v210" />
+          </svg>
+          <p class="counter"><span data-eco-count>01</span><span class="of"> / {pad(businesses.length)}</span></p>
+        </div>
+      </div>
+
+      <ol class="list">
+        {businesses.map((b, i) => (
+          <li class="item" data-eco-item={i}>
+            <span class="num">{pad(i + 1)}</span>
+            <div class="txt">
+              <p class="focus">{b.focus}</p>
+              <h3 class="display name">{b.name}</h3>
+              <p class="muted body">{b.body}</p>
+              <a class="link-arrow" href={`/businesses/${b.slug}`}>
+                <span>Explore<span class="visually-hidden"> {b.name}</span></span> <Icon name="arrow" />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .eco { background: linear-gradient(180deg, var(--obsidian), var(--bg-raised) 30%, var(--obsidian)); }
+  .head { display: grid; gap: 1.75rem; margin-bottom: clamp(3rem, 7vw, 6rem); }
+  .stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 7vw, 7rem); }
+  .sticky { position: sticky; top: calc(var(--header-h) + 8vh); display: grid; gap: 2rem; justify-items: center; padding-block: 2rem; }
+  .gem { width: min(100%, 26rem); height: auto; overflow: visible; filter: drop-shadow(0 0 2.5rem rgb(0 107 255 / 0.25)); }
+  .wire { stroke: var(--platinum); stroke-width: 1; stroke-linejoin: round; opacity: 0.7; vector-effect: non-scaling-stroke; }
+  .facets polygon { fill: var(--sapphire); opacity: 0; transition: opacity var(--dur-3) var(--ease-out); }
+  .facets polygon.is-active { opacity: 0.55; }
+  .counter { font-family: var(--font-display); font-size: 1.5rem; color: var(--silver); font-variant-numeric: tabular-nums; }
+  .counter .of { color: var(--text-muted); font-size: 1rem; }
+
+  .item { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); transition: opacity var(--dur-3) var(--ease-out); }
+  .item:last-child { border-bottom: 1px solid var(--line); }
+  .num { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.12em; color: var(--accent-text); padding-top: 0.5rem; font-variant-numeric: tabular-nums; }
+  .txt { display: grid; gap: 0.875rem; justify-items: start; }
+  .focus { font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--platinum); }
+  .name { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+  .body { max-width: 30em; }
+
+  /* Desktop only: the active business is marked with an electric rule and brighter title.
+     Inactive items stay fully legible (no opacity dimming — keeps AA contrast). */
+  .item { position: relative; }
+  .item::before { content: ''; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: linear-gradient(90deg, var(--electric), transparent 70%); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-3) var(--ease-expo); }
+  .name { transition: color var(--dur-3) var(--ease-out); }
+  @media (min-width: 900px) {
+    :global(html.js) .eco.is-enhanced .item:not(.is-active) .name { color: var(--text-muted); }
+    :global(html.js) .eco.is-enhanced .item.is-active::before { transform: scaleX(1); }
+  }
+  /* Mobile: natural vertical storytelling, no sticky stage. */
+  @media (max-width: 899px) {
+    .stage { grid-template-columns: 1fr; }
+    .sticky { position: static; padding: 0; }
+    .gem { width: min(70%, 16rem); }
+    .counter { display: none; }
+    .item { grid-template-columns: 2.5rem 1fr; }
+  }
+</style>
+
+<script>
+  // Scroll-driven business introductions: the item nearest the viewport centre becomes active.
+  const root = document.querySelector<HTMLElement>('[data-eco]');
+  if (root && 'IntersectionObserver' in window) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-eco-item]')];
+    const facets = [...root.querySelectorAll<SVGElement>('[data-f]')];
+    const count = root.querySelector<HTMLElement>('[data-eco-count]');
+    const activate = (i: number) => {
+      items.forEach((el, n) => el.classList.toggle('is-active', n === i));
+      facets.forEach((el, n) => el.classList.toggle('is-active', n === i));
+      if (count) count.textContent = String(i + 1).padStart(2, '0');
+    };
+    const io = new IntersectionObserver(
+      (entries) => { for (const e of entries) if (e.isIntersecting) activate(Number((e.target as HTMLElement).dataset.ecoItem)); },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+    );
+    items.forEach((el) => io.observe(el));
+    root.classList.add('is-enhanced');
+    activate(0);
+  }
+</script>

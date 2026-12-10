@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { divafans, brand } from '../data/site';
+---
+<!-- DivaFans keeps an independent identity: neutral surface, no ADAMAS sapphire, its own wordmark set as plain text. -->
+<section class="section df" id="divafans" aria-labelledby="df-title">
+  <div class="container">
+    <div class="panel" data-reveal>
+      <div class="copy">
+        <p class="kicker">Flagship platform</p>
+        <h2 id="df-title" class="df-name">DivaFans</h2>
+        <p class="df-lead">DivaFans is the flagship platform of the ADAMAS group. It runs under its own brand, on its own site.</p>
+        {divafans.features.length > 0 && (
+          <ul class="features">
+            {divafans.features.map((f) => <li><strong>{f.title}</strong><span>{f.body}</span></li>)}
+          </ul>
+        )}
+        <a class="df-btn" href={brand.divafansUrl} target="_blank" rel="noopener">
+          Visit divafans.io <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+      {divafans.screenshots.length > 0 && (
+        <div class="shots">
+          {divafans.screenshots.map((s) => <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />)}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding: clamp(2rem, 6vw, 5.5rem); background: #0c0d10; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 6px; }
+  .panel:has(.shots) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+  .copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .kicker { font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: #b9bcc4; }
+  .df-name { font-family: var(--font-text); font-weight: 700; font-size: clamp(2.75rem, 8vw, 6.5rem); line-height: 1; letter-spacing: -0.04em; color: #fff; }
+  .df-lead { font-size: var(--fs-lead); color: #d5d7dc; max-width: 30em; }
+  .features { display: grid; gap: 1rem; }
+  .features li { display: grid; gap: 0.25rem; }
+  .df-btn { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.75rem 1.75rem; border-radius: 999px; background: #fff; color: #0c0d10; font-size: 0.875rem; font-weight: 700; transition: background-color var(--dur-2), transform var(--dur-2) var(--ease-out); }
+  .df-btn:hover, .df-btn:focus-visible { background: #dfe1e6; }
+  .df-btn :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .shots img { width: 100%; height: auto; border-radius: 4px; }
+  @media (max-width: 899px) { .panel:has(.shots) { grid-template-columns: 1fr; } }
+</style>
