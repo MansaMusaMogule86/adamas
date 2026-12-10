@@ -39,6 +39,11 @@
 - Shader is now WebGL 2 and heavier per pixel than the original; DPR is capped at 1 to compensate. Frame rate on real phones is unmeasured.
 - Not tested: real devices, Safari/Firefox, screen readers, shader GPU/memory profiling on low-end mobile.
 
+### Favicon and link preview (2026-12-10)
+- Owner reported the shared link showing only the bare domain. Cause: no `og:image`, and the only icon was an SVG, which messaging apps do not use.
+- Added PNG icons (32, 192, apple-touch 180) and a 1200×630 share image; `og:image` (+ width/height/alt) and `twitter:card` `summary_large_image` are emitted when `SITE_URL` is set. Both are provisional crops/captures of the mockup art (see asset manifest).
+- Re-run: `astro check` 0/0/0, build 21 pages, browser 21/21, axe 0 violations on 6 states.
+
 ### Blockers
 1. Scrolltide: resolved. Discovery run 2026-12-10; three items retrieved and adapted (shader `mercury-cobalt`, `focus-reveal`, `wordmark-bleed`); 4 of 40 daily items used. Scrolltide commercial-use terms still to be confirmed by the owner (no licence text in the prompts).
 2. **Approved assets missing** — see `docs/ASSET_MANIFEST.md`.
