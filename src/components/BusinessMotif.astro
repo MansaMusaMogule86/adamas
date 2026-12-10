@@ -1,0 +1,63 @@
+---
+// Decorative line motifs for the business pages. Original, abstract, no data or imagery implied.
+interface Props { variant: string }
+const { variant } = Astro.props;
+const dots: [number, number][] = [];
+for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) dots.push([60 + x * 70, 60 + y * 70]);
+---
+<svg class={`motif m-${variant}`} viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`mg-${variant}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5e8ef" /><stop offset="1" stop-color="#55668a" />
+    </linearGradient>
+  </defs>
+  {variant === 'talent' && (
+    <g>
+      <rect class="s" x="60" y="70" width="150" height="230" />
+      <rect class="s" x="125" y="45" width="150" height="270" />
+      <rect class="s a" x="190" y="100" width="150" height="230" />
+      <path class="s a" d="M265 150l40 40-40 60-40-60 40-40ZM225 190h80" />
+    </g>
+  )}
+  {variant === 'media' && (
+    <g>
+      <rect class="s" x="40" y="110" width="320" height="180" />
+      <circle class="s" cx="200" cy="200" r="120" />
+      <circle class="s a" cx="200" cy="200" r="62" />
+      <path class="s" d="M200 80l54 90M304 140l-104 2M304 260l-54-90M200 320l-54-90M96 260l104-2M96 140l54 90" />
+      <path class="s a" d="M20 60v-30h30M350 30h30v30M380 340v30h-30M50 370H20v-30" />
+    </g>
+  )}
+  {variant === 'labs' && (
+    <g>
+      <path class="s" d="M60 60h280v280H60ZM130 60v280M200 60v280M270 60v280M60 130h280M60 200h280M60 270h280" />
+      <path class="s a" d="M60 270l70-70 70 70 70-140 70-70" />
+      {dots.map(([x, y]) => <circle class="d" cx={x} cy={y} r="3" />)}
+      <circle class="s a" cx="270" cy="130" r="16" />
+    </g>
+  )}
+  {variant === 'ventures' && (
+    <g>
+      <path class="s" d="M40 330h100v-60h80v-70h80v-80h60" />
+      <path class="s" d="M40 330l40-40h100M140 270l40-40h80M220 200l40-40h80M300 120l40-40h20" />
+      <path class="s a" d="M300 80l40-50 40 50-40 60-40-60ZM300 80h80" />
+      <path class="s" d="M40 360h320" />
+    </g>
+  )}
+  {variant === 'intelligence' && (
+    <g>
+      <path class="s" d="M60 340a280 280 0 0 1 280-280" />
+      <path class="s" d="M60 340a210 210 0 0 1 210-210" />
+      <path class="s a" d="M60 340a140 140 0 0 1 140-140" />
+      <path class="s" d="M60 340a70 70 0 0 1 70-70" />
+      <path class="s" d="M60 340L340 60M60 340h300M60 340V40" />
+      <circle class="d" cx="200" cy="200" r="5" /><circle class="d" cx="270" cy="130" r="3" /><circle class="d" cx="130" cy="270" r="3" />
+    </g>
+  )}
+</svg>
+<style define:vars={{ grad: `url(#mg-${variant})` }}>
+  .motif { width: 100%; height: auto; display: block; overflow: visible; }
+  .s { stroke: var(--grad); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.55; }
+  .s.a { stroke: var(--electric); opacity: 1; filter: drop-shadow(0 0 10px rgb(0 191 255 / 0.55)); }
+  .d { fill: var(--platinum); opacity: 0.6; }
+</style>

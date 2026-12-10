@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import BusinessMotif from '../../components/BusinessMotif.astro';
+import Closing from '../../components/Closing.astro';
+import { brand, businesses } from '../../data/site';
+const pad = (n: number) => String(n).padStart(2, '0');
+const description = 'The five businesses of ADAMAS Talent & Media: talent management, media production, technology and AI, brand development, and data and insight.';
+---
+<Base title={`Our Businesses — ${brand.name}`} description={description} current="/businesses">
+  <section class="hero" aria-labelledby="hub-title">
+    <div class="container copy">
+      <p class="eyebrow" data-reveal>Our Businesses</p>
+      <h1 id="hub-title" class="display title" data-reveal style="--i:1"><span class="metal">One Vision.</span> <span class="blue">Multiple Frontiers.</span></h1>
+      <p class="lead" data-reveal style="--i:2">Five businesses under one name. Each has its own focus, and all of them work on the same thing: building talent, brands and the technology behind them.</p>
+    </div>
+  </section>
+
+  <section class="section list-section" aria-label="The businesses">
+    <ol class="container list">
+      {businesses.map((b, i) => (
+        <li data-reveal>
+          <a class="item" href={`/businesses/${b.slug}`}>
+            <span class="num" aria-hidden="true">{pad(i + 1)}</span>
+            <span class="txt">
+              <span class="focus">{b.focus}</span>
+              <span class="display name">{b.name}</span>
+              <span class="muted body">{b.body}</span>
+            </span>
+            <span class="art"><BusinessMotif variant={b.slug} /></span>
+            <span class="go"><Icon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <Closing />
+</Base>
+
+<style>
+  .hero { position: relative; isolation: isolate; padding-block: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)) clamp(3rem, 6vw, 5rem); overflow: clip; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 80% 0%, rgb(0 107 255 / 0.22), transparent 70%), radial-gradient(90% 60% at 20% 100%, var(--midnight), transparent 70%); }
+  .copy { display: grid; gap: 1.75rem; justify-items: start; }
+  .title { font-size: clamp(2.75rem, 7.4vw, 6.75rem); font-weight: 700; }
+  .title span { display: block; padding-bottom: 0.08em; }
+  .list-section { padding-top: 0; }
+  .list { border-top: 1px solid var(--line-strong); }
+  .item { display: grid; grid-template-columns: 5rem minmax(0, 1fr) clamp(7rem, 14vw, 12rem) 3.25rem; gap: clamp(1rem, 3vw, 3rem); align-items: center; padding-block: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--line); position: relative; }
+  .item::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px; background: linear-gradient(90deg, var(--electric), transparent 70%); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-3) var(--ease-expo); }
+  .item:hover::after, .item:focus-visible::after { transform: scaleX(1); }
+  .num { font-size: var(--fs-small); letter-spacing: var(--track-caps); color: var(--accent-text); align-self: start; padding-top: 0.5rem; }
+  .txt { display: grid; gap: 0.75rem; }
+  .focus { font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-muted); }
+  .name { font-size: clamp(2rem, 5vw, 4.25rem); transition: color var(--dur-2); }
+  .item:hover .name, .item:focus-visible .name { color: #fff; }
+  .body { font-size: var(--fs-lead); max-width: 34em; line-height: 1.6; }
+  .art { opacity: 0.75; transition: opacity var(--dur-2), transform var(--dur-3) var(--ease-expo); }
+  .item:hover .art, .item:focus-visible .art { opacity: 1; transform: scale(1.04); }
+  .go { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; transition: border-color var(--dur-2), background-color var(--dur-2); }
+  .go :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .item:hover .go, .item:focus-visible .go { border-color: var(--electric); background: rgb(0 191 255 / 0.08); }
+  @media (max-width: 767px) {
+    .item { grid-template-columns: minmax(0, 1fr) 3.25rem; }
+    .num, .art { display: none; }
+  }
+</style>

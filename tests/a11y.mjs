@@ -15,6 +15,9 @@ for (const [label, viewport, path, prep] of [
   ['mobile 390 + drawer open', { width: 390, height: 800 }, '/', async (p) => { await p.locator('[data-drawer-open]').click(); await p.waitForTimeout(600); }],
   ['desktop 1440 + mega open', { width: 1440, height: 900 }, '/', async (p) => { await p.locator('[data-mega] summary').click(); await p.waitForTimeout(400); }],
   ['coming-soon page', { width: 1440, height: 900 }, '/about', null],
+  ['business page', { width: 1440, height: 900 }, '/businesses/talent', null],
+  ['business page mobile', { width: 390, height: 844 }, '/businesses/intelligence', null],
+  ['businesses hub', { width: 1440, height: 900 }, '/businesses', null],
   ['404 page', { width: 1440, height: 900 }, '/404', null],
 ]) {
   const page = await browser.newPage({ viewport });

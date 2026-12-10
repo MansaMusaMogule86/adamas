@@ -44,6 +44,11 @@
 - Added PNG icons (32, 192, apple-touch 180) and a 1200×630 share image; `og:image` (+ width/height/alt) and `twitter:card` `summary_large_image` are emitted when `SITE_URL` is set. Both are provisional crops/captures of the mockup art (see asset manifest).
 - Re-run: `astro check` 0/0/0, build 21 pages, browser 21/21, axe 0 violations on 6 states.
 
+### Business pages (2026-12-10)
+- Owner asked for the pages in the "Our Businesses" menu to be developed. Built `/businesses` (hub) and `/businesses/{talent,media,labs,ventures,intelligence}` from one template (`BusinessPage.astro`) with original line motifs (`BusinessMotif.astro`); all six are now `active` (indexable, in the sitemap).
+- Copy is in `businessPages` (`site.ts`). Talent/Media/Labs reuse the homepage pillars; Ventures and Intelligence pillars and all "approach" statements were **drafted here and need the owner's review**. No clients, numbers, case studies, products or imagery are shown; each page says that work will be published once approved.
+- Calls to action point to `/apply`, `/brand-brief`, `/partnerships`, `/contact`, which are still placeholders.
+
 ### Blockers
 1. Scrolltide: resolved. Discovery run 2026-12-10; three items retrieved and adapted (shader `mercury-cobalt`, `focus-reveal`, `wordmark-bleed`); 4 of 40 daily items used. Scrolltide commercial-use terms still to be confirmed by the owner (no licence text in the prompts).
 2. **Approved assets missing** — see `docs/ASSET_MANIFEST.md`.

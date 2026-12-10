@@ -1,0 +1,181 @@
+---
+import Icon from './Icon.astro';
+import BusinessMotif from './BusinessMotif.astro';
+import { businesses, businessPages, type BusinessSlug } from '../data/site';
+interface Props { slug: BusinessSlug }
+const { slug } = Astro.props;
+const b = businesses.find((x) => x.slug === slug)!;
+const page = businessPages[slug];
+const others = businesses.filter((x) => x.slug !== slug);
+const pad = (n: number) => String(n).padStart(2, '0');
+const index = businesses.findIndex((x) => x.slug === slug) + 1;
+---
+<section class="hero" aria-labelledby="bp-title">
+  <div class="container hero-grid">
+    <div class="copy">
+      <nav class="crumbs" aria-label="Breadcrumb" data-reveal>
+        <a href="/businesses">Our Businesses</a><span aria-hidden="true">/</span><span aria-current="page">{b.name}</span>
+      </nav>
+      <p class="eyebrow" data-reveal style="--i:1">{b.focus}</p>
+      <h1 id="bp-title" class="display title" data-reveal style="--i:2">
+        <span class="metal">{page.headline[0]}</span> <span class="blue">{page.headline[1]}</span>
+      </h1>
+      <p class="lead" data-reveal style="--i:3">{page.intro}</p>
+      <div class="actions" data-reveal style="--i:4">
+        <a class="btn btn--primary" href={page.audiences[0].href}>{page.audiences[0].cta} <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="#work">{page.workTitle} <Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="art" data-reveal style="--i:2">
+      <BusinessMotif variant={slug} />
+      <p class="counter" aria-hidden="true"><span>{pad(index)}</span> / {pad(businesses.length)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="head">
+      <p class="eyebrow" data-reveal>{b.name}</p>
+      <h2 id="work-title" class="display h2" data-reveal style="--i:1">{page.workTitle}</h2>
+    </header>
+    <ol class="rows">
+      {page.work.map((w, i) => (
+        <li class="row" data-reveal style={`--i:${i}`}>
+          <span class="num" aria-hidden="true">{pad(i + 1)}</span>
+          <h3 class="display row-title">{w.title}</h3>
+          <p class="muted row-body">{w.body}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="pending muted" data-reveal>{page.pending}</p>
+  </div>
+</section>
+
+<section class="section approach" aria-labelledby="approach-title">
+  <div class="container approach-grid">
+    <header class="head sticky-head">
+      <p class="eyebrow" data-reveal>Approach</p>
+      <h2 id="approach-title" class="display h2" data-reveal style="--i:1">What we <span class="blue">hold to.</span></h2>
+    </header>
+    <ul class="principles">
+      {page.approach.map((a, i) => (
+        <li class="principle" data-reveal style={`--i:${i}`}>
+          <h3 class="display principle-title">{a.title}</h3>
+          <p class="muted">{a.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section paths" aria-labelledby="paths-title">
+  <div class="container">
+    <h2 id="paths-title" class="visually-hidden">Work with {b.name}</h2>
+    <ul class="cards">
+      {page.audiences.map((a, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <a class="card" href={a.href}>
+            <span class="card-label">{a.label}</span>
+            <span class="display card-body">{a.body}</span>
+            <span class="card-cta">{a.cta} <Icon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section more" aria-labelledby="more-title">
+  <div class="container">
+    <header class="head more-head">
+      <div>
+        <p class="eyebrow" data-reveal>The ecosystem</p>
+        <h2 id="more-title" class="display h2" data-reveal style="--i:1">One Vision. <span class="blue">Multiple Frontiers.</span></h2>
+      </div>
+      <a class="link-arrow" href="/businesses">All businesses <Icon name="arrow" /></a>
+    </header>
+    <ul class="others">
+      {others.map((o, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <a class="other" href={`/businesses/${o.slug}`}>
+            <span class="other-focus">{o.focus}</span>
+            <span class="display other-name">{o.name}</span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; padding-block: calc(var(--header-h) + clamp(3rem, 7vw, 6.5rem)) clamp(3.5rem, 7vw, 6.5rem); border-bottom: 1px solid var(--line); overflow: clip; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 80% at 82% 55%, rgb(0 107 255 / 0.2), transparent 70%), radial-gradient(90% 60% at 20% 100%, var(--midnight), transparent 70%); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .copy { display: grid; gap: 1.75rem; justify-items: start; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.625rem; font-size: var(--fs-small); letter-spacing: 0.08em; color: var(--text-muted); }
+  .crumbs a { color: var(--platinum); padding-block: 0.25rem; border-bottom: 1px solid transparent; transition: border-color var(--dur-2); }
+  .crumbs a:hover, .crumbs a:focus-visible { border-color: var(--electric); }
+  .title { font-size: clamp(2.5rem, 6.2vw, 5.5rem); font-weight: 700; text-wrap: balance; }
+  .title span { display: block; padding-bottom: 0.08em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+  .art { position: relative; max-width: 26rem; justify-self: end; width: 100%; }
+  .counter { position: absolute; left: 0; bottom: -0.5rem; font-size: var(--fs-small); letter-spacing: var(--track-caps); color: var(--text-muted); }
+  .counter span { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0; color: var(--silver); }
+
+  .head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .rows { border-top: 1px solid var(--line-strong); }
+  .row { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: baseline; padding-block: clamp(1.75rem, 3.2vw, 2.75rem); border-bottom: 1px solid var(--line); position: relative; }
+  .row::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 1px; background: linear-gradient(90deg, var(--electric), transparent 60%); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-3) var(--ease-expo); }
+  .row:hover::after { transform: scaleX(1); }
+  .num { font-size: var(--fs-small); letter-spacing: var(--track-caps); color: var(--accent-text); }
+  .row-title { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+  .row-body { font-size: var(--fs-lead); line-height: 1.6; max-width: 34em; }
+  .pending { margin-top: 2rem; font-size: var(--fs-small); max-width: 36em; }
+
+  .approach { background: linear-gradient(180deg, var(--bg-raised), var(--obsidian)); border-block: 1px solid var(--line); }
+  .approach-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); }
+  .sticky-head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; margin-bottom: 0; }
+  .principles { display: grid; gap: clamp(1.25rem, 2vw, 1.75rem); }
+  .principle { display: grid; gap: 0.75rem; padding: clamp(1.5rem, 2.6vw, 2.5rem); border: 1px solid var(--line); background: linear-gradient(160deg, rgb(201 206 214 / 0.06) 0%, transparent 40%), var(--midnight); }
+  .principle-title { font-size: clamp(1.375rem, 2.2vw, 2rem); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+  .card { display: grid; gap: 1.5rem; align-content: space-between; min-height: clamp(15rem, 24vw, 20rem); height: 100%; padding: clamp(1.75rem, 3vw, 3rem); border: 1px solid var(--line-strong); background: radial-gradient(90% 90% at 100% 100%, rgb(0 107 255 / 0.22), transparent 70%), var(--bg-raised); transition: border-color var(--dur-2), transform var(--dur-2) var(--ease-out); }
+  .card:hover, .card:focus-visible { border-color: var(--electric); transform: translateY(-4px); }
+  .card-label { font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--accent-text); }
+  .card-body { font-size: clamp(1.5rem, 2.8vw, 2.5rem); line-height: 1.12; max-width: 16em; }
+  .card-cta { display: inline-flex; align-items: center; gap: 0.625rem; font-size: var(--fs-small); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; }
+  .card-cta :global(svg) { width: 1rem; height: 1rem; transition: transform var(--dur-2) var(--ease-out); }
+  .card:hover .card-cta :global(svg), .card:focus-visible .card-cta :global(svg) { transform: translateX(4px); }
+
+  .more { border-top: 1px solid var(--line); }
+  .more-head { grid-template-columns: 1fr auto; align-items: end; }
+  .more-head > div { display: grid; gap: 1.5rem; }
+  .others { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+  .other { display: grid; gap: 0.75rem; height: 100%; padding: 1.75rem 1.5rem 1.75rem 0; border-bottom: 1px solid var(--line); transition: color var(--dur-2); }
+  .others li + li .other { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+  .other-focus { font-size: var(--fs-small); color: var(--text-muted); }
+  .other-name { font-size: clamp(1.25rem, 1.8vw, 1.625rem); }
+  .other :global(svg) { width: 1.125rem; height: 1.125rem; color: var(--accent-text); transition: transform var(--dur-2) var(--ease-out); }
+  .other:hover :global(svg), .other:focus-visible :global(svg) { transform: translateX(4px); }
+  .other:hover .other-name, .other:focus-visible .other-name { color: #fff; }
+
+  @media (max-width: 899px) {
+    .hero-grid, .approach-grid { grid-template-columns: 1fr; }
+    .art { order: -1; max-width: 13rem; justify-self: start; }
+    .counter { display: none; }
+    .sticky-head { position: static; margin-bottom: 0.5rem; }
+    .row { grid-template-columns: 1fr; gap: 0.75rem; }
+    .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .others li:nth-child(odd) .other { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 599px) {
+    .cards { grid-template-columns: 1fr; }
+    .more-head { grid-template-columns: 1fr; }
+    .actions { width: 100%; } .actions .btn { flex: 1 1 100%; }
+    .others { grid-template-columns: 1fr; }
+    .others li .other { padding-left: 0 !important; border-left: 0 !important; }
+  }
+</style>

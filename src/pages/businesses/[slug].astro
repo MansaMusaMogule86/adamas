@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import BusinessPage from '../../components/BusinessPage.astro';
+import Closing from '../../components/Closing.astro';
+import { brand, businesses, businessPages, type BusinessSlug } from '../../data/site';
+export function getStaticPaths() {
+  return businesses.map((b) => ({ params: { slug: b.slug } }));
+}
+const slug = Astro.params.slug as BusinessSlug;
+const b = businesses.find((x) => x.slug === slug)!;
+---
+<Base title={`${b.name} — ${b.focus} — ${brand.name}`} description={businessPages[slug].intro} current="/businesses">
+  <BusinessPage slug={slug} />
+  <Closing />
+</Base>
